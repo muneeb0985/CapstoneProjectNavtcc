@@ -1,6 +1,6 @@
 # 📑 Contract Audit & Legal Risk Analysis Engine
 
-An enterprise-grade FastAPI backend that automates procurement contract ingestion, text chunking, vector embedding generation, and semantic RAG (Retrieval-Augmented Generation) audit queries.
+An enterprise-grade FastAPI backend that automates procurement contract ingestion, text chunking, vector embedding generation, and semantic RAG (Retrieval-Augmented Generation) audit queries. you will upload the contract and it will help you find key important thing from contract
 
 ---
 
