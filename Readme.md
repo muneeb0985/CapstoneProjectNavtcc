@@ -34,9 +34,9 @@ An enterprise-grade FastAPI backend that automates procurement contract ingestio
 ### 🔄 End-to-End Workflow
 
 1. **Document Ingestion (`/contracts/upload`)**:
-   - Accepts a PDF document alongside metadata (Title, Vendor, Value, Tenant ID).
-   - Extracts raw text page-by-page using PyPDF/pdfplumber.
-   - Splits long text into overlapping chunks.
+   - Accept a PDF document alongside metadata (Title, Vendor, Value, Tenant ID).
+   - Extract raw text page-by-page using PyPDF/pdfplumber.
+   - Split long text into overlapping chunks.
    - Computes dense vector embeddings locally via **FastEmbed**.
    - Persists document metadata and embeddings into PostgreSQL using **PgVector** / **SQL Server**.
 
