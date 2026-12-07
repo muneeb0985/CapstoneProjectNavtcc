@@ -1,15 +1,14 @@
-
 # 📑 Contract Audit & Legal Risk Analysis Engine
 
 <div align="center">
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
-![RAG](https://img.shields.io/badge/AI-RAG-purple)
-![FastEmbed](https://img.shields.io/badge/Embeddings-FastEmbed-orange)
-![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![Groq](https://img.shields.io/badge/LLM-Groq-black)
-![Status](https://img.shields.io/badge/Project-Development-blue)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![RAG](https://img.shields.io/badge/AI-RAG-8A2BE2?style=for-the-badge)
+![FastEmbed](https://img.shields.io/badge/Embeddings-FastEmbed-FF8C00?style=for-the-badge)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Groq](https://img.shields.io/badge/LLM-Groq-000000?style=for-the-badge)
+![Status](https://img.shields.io/badge/Project-In%20Development-blue?style=for-the-badge)
 
 **An AI-Powered Contract Intelligence and Legal Risk Analysis Backend**
 
@@ -41,13 +40,9 @@ Upload procurement contracts, retrieve important clauses, identify potential ris
 
 The **Contract Audit & Legal Risk Analysis Engine** is an AI-powered backend designed to simplify the process of reviewing procurement contracts.
 
-Traditional contract reviews can require significant time and effort because important information is often distributed across multiple pages and sections.
+Traditional contract reviews can require significant time and effort because important information is often distributed across multiple pages and sections. This system allows users to upload PDF contracts and interact with their contents through natural-language questions.
 
-This system allows users to upload PDF contracts and interact with their contents through natural-language questions.
-
-It uses a **Retrieval-Augmented Generation (RAG)** architecture to extract contract information, divide documents into smaller text chunks, generate vector embeddings, and retrieve relevant sections based on user queries.
-
-The retrieved contract context is then passed to a Large Language Model (LLM) through the Groq API to generate context-based answers and potential risk observations.
+It uses a **Retrieval-Augmented Generation (RAG)** architecture to extract contract information, divide documents into smaller text chunks, generate vector embeddings, and retrieve relevant sections based on user queries. The retrieved contract context is then passed to a Large Language Model (LLM) through the Groq API to generate context-based answers and potential risk observations.
 
 ### Main Objective
 
@@ -64,6 +59,8 @@ Transform lengthy procurement contracts into searchable and understandable infor
 - Potential contractual risks
 
 Instead of manually searching through an entire document, users can ask questions and receive answers based on relevant contract content.
+
+---
 
 ## Key Features
 
@@ -140,33 +137,32 @@ Built using FastAPI to provide structured endpoints for document ingestion and s
 The system follows a modular architecture that separates document ingestion, vector retrieval, database storage, and LLM-based analysis.
 
 ```text
-                       NEXT.JS FRONTEND
-                              |
-                     HTTP / JSON / File
-                              |
-                              v
-+--------------------------------------------------------------+
-|                       FASTAPI BACKEND                        |
-|                                                              |
-|   +--------------------------+  +--------------------------+  |
-|   |    INGESTION PIPELINE    |  |   SEMANTIC QUERY ENGINE  |  |
-|   |                          |  |                          |  |
-|   |  1. PDF Text Extraction  |  |  1. Prompt Embedding     |  |
-|   |  2. Text Chunking        |  |  2. Vector Search        |  |
-|   |  3. Embedding Generation |  |  3. Context Retrieval    |  |
-|   |                          |  |  4. Context Construction |  |
-|   +------------+-------------+  +------------+-------------+  |
-|                |                             |                |
-+----------------|-----------------------------|----------------+
-                 |                             |
-                 v                             v
-       +--------------------+        +-------------------------+
-       |   VECTOR DATABASE  |        |        GROQ API         |
-       |                    |        |                         |
-       | PostgreSQL         |        |   LLM Response          |
-       | + pgvector         |        |   Generation             |
-       |                    |        |                         |
-       +--------------------+        +-------------------------+
+                     NEXT.JS FRONTEND
+                            |
+                   HTTP / JSON / File
+                            |
+                            v
++------------------------------------------------------------+
+|                      FASTAPI BACKEND                       |
+|                                                            |
+|  +--------------------------+  +------------------------+  |
+|  | INGESTION PIPELINE       |  | SEMANTIC QUERY ENGINE  |  |
+|  |                          |  |                        |  |
+|  | 1. PDF Text Extraction   |  | 1. Prompt Embedding    |  |
+|  | 2. Text Chunking         |  | 2. Vector Search       |  |
+|  | 3. Embedding Generation  |  | 3. Context Retrieval   |  |
+|  |                          |  | 4. Context Construction|  |
+|  +------------+-------------+  +-----------+------------+  |
+|               |                            |               |
++---------------|----------------------------|---------------+
+                |                            |
+                v                            v
+     +--------------------+       +----------------------+
+     |  VECTOR DATABASE   |       |       GROQ API       |
+     |                    |       |                      |
+     |  PostgreSQL        |       |  LLM Response        |
+     |  + pgvector        |       |  Generation          |
+     +--------------------+       +----------------------+
 ```
 
 ### Architecture Components
@@ -181,7 +177,9 @@ The system follows a modular architecture that separates document ingestion, vec
 | Semantic Query Engine | Retrieves relevant contract sections using vector similarity. |
 | Groq API | Generates natural-language responses using retrieved context. |
 
-**Database configuration:** The primary vector storage design uses PostgreSQL with pgvector. SQL Server vector support is an alternative only when the corresponding database configuration and vector operations are implemented.
+> **Database configuration:** The primary vector storage design uses PostgreSQL with pgvector. SQL Server vector support is an alternative only when the corresponding database configuration and vector operations are implemented.
+
+---
 
 ## End-to-End Workflow
 
@@ -189,13 +187,13 @@ The application has two major workflows: document ingestion and semantic contrac
 
 ### 1. Document Ingestion
 
-Endpoint: `POST /contracts/upload`
+**Endpoint:** `POST /contracts/upload`
 
 ```text
        PDF Contract Upload
                |
                v
-       Receive Metadata
+        Receive Metadata
                |
                v
         Extract PDF Text
@@ -204,14 +202,14 @@ Endpoint: `POST /contracts/upload`
           Text Chunking
                |
                v
-      Generate Embeddings
-          (FastEmbed)
+       Generate Embeddings
+           (FastEmbed)
                |
                v
-      Store Chunks and Vectors
+     Store Chunks and Vectors
                |
                v
-        Contract Indexed
+         Contract Indexed
 ```
 
 The ingestion pipeline performs the following operations:
@@ -225,31 +223,31 @@ The ingestion pipeline performs the following operations:
 
 ### 2. Semantic Contract Querying
 
-Endpoint: `POST /contracts/query`
+**Endpoint:** `POST /contracts/query`
 
 ```text
-         User Question
-               |
-               v
-       Generate Query Embedding
-               |
-               v
-        Vector Similarity Search
-               |
-               v
-       Retrieve Relevant Chunks
-               |
-               v
-        Construct LLM Context
-               |
-               v
-           Groq API
-               |
-               v
-       Generate AI Response
-               |
-               v
-        Return Analysis to User
+          User Question
+                |
+                v
+    Generate Query Embedding
+                |
+                v
+    Vector Similarity Search
+                |
+                v
+    Retrieve Relevant Chunks
+                |
+                v
+     Construct LLM Context
+                |
+                v
+            Groq API
+                |
+                v
+     Generate AI Response
+                |
+                v
+    Return Analysis to User
 ```
 
 The querying pipeline performs the following operations:
@@ -354,11 +352,6 @@ Make sure the following tools and services are available:
 
 ```bash
 git clone https://github.com/your-username/contract-audit-backend.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd contract-audit-backend
 ```
 
@@ -368,17 +361,13 @@ cd contract-audit-backend
 python -m venv venv
 ```
 
-Activate the environment.
-
-**Windows:**
+Activate the environment:
 
 ```bash
+# Windows
 venv\Scripts\activate
-```
 
-**Linux / macOS:**
-
-```bash
+# Linux / macOS
 source venv/bin/activate
 ```
 
@@ -390,7 +379,7 @@ pip install -r requirements.txt
 
 ### 5. Configure Environment Variables
 
-Create a `.env` file in the project root directory.
+Create a `.env` file in the project root directory:
 
 ```env
 DATABASE_URL=postgresql://user:password@localhost:5432/contract_audit
@@ -400,7 +389,7 @@ PORT=8000
 
 Replace the example database credentials and API key with your actual configuration.
 
-**Important:** Never commit your `.env` file or expose your Groq API key in a public repository.
+> **Important:** Never commit your `.env` file or expose your Groq API key in a public repository.
 
 ### 6. Run the Development Server
 
@@ -418,17 +407,10 @@ http://localhost:8000
 
 FastAPI automatically provides interactive API documentation.
 
-**Swagger UI:**
-
-```text
-http://localhost:8000/docs
-```
-
-**ReDoc:**
-
-```text
-http://localhost:8000/redoc
-```
+| Interface | URL |
+|---|---|
+| Swagger UI | `http://localhost:8000/docs` |
+| ReDoc | `http://localhost:8000/redoc` |
 
 ---
 
@@ -442,29 +424,28 @@ The backend currently provides two main endpoints for contract ingestion and sem
 
 Uploads a PDF contract, extracts its content, generates embeddings, and stores the processed information.
 
-**Content-Type:**
-
-```text
-multipart/form-data
-```
+**Content-Type:** `multipart/form-data`
 
 **Request Parameters:**
 
 | Parameter | Type | Description |
 |---|---|---|
-| file | PDF File | Contract document to upload. |
-| title | String | Contract title. |
-| vendor | String | Vendor or supplier name. |
-| value | Float | Contract value. |
-| tenant_id | UUID / String | Identifier used for tenant-level data isolation. |
+| `file` | PDF File | Contract document to upload. |
+| `title` | String | Contract title. |
+| `vendor` | String | Vendor or supplier name. |
+| `value` | Float | Contract value. |
+| `tenant_id` | UUID / String | Identifier used for tenant-level data isolation. |
 
 **Example Request:**
 
-```text
-POST /contracts/upload
+```bash
+curl -X POST "http://localhost:8000/contracts/upload" \
+  -F "file=@contract.pdf" \
+  -F "title=Software Services Agreement" \
+  -F "vendor=Acme Corp" \
+  -F "value=50000" \
+  -F "tenant_id=a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d"
 ```
-
-Provide the PDF file and required metadata through the multipart form.
 
 **Processing:**
 
@@ -479,11 +460,7 @@ Provide the PDF file and required metadata through the multipart form.
 
 Executes semantic retrieval and generates an AI-powered response using the retrieved contract information.
 
-**Content-Type:**
-
-```text
-application/json
-```
+**Content-Type:** `application/json`
 
 **Request Body:**
 
@@ -498,8 +475,19 @@ application/json
 
 | Parameter | Type | Description |
 |---|---|---|
-| prompt | String | Natural-language question about the contract. |
-| tenant_id | UUID / String | Tenant identifier used to scope document retrieval. |
+| `prompt` | String | Natural-language question about the contract. |
+| `tenant_id` | UUID / String | Tenant identifier used to scope document retrieval. |
+
+**Example Request:**
+
+```bash
+curl -X POST "http://localhost:8000/contracts/query" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "What are the termination conditions and liability caps?",
+    "tenant_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d"
+  }'
+```
 
 **Processing:**
 
@@ -533,14 +521,11 @@ The system uses cosine similarity to compare the user's query embedding with sto
 
 The cosine similarity formula is:
 
-\[
-\text{Similarity}(A,B)=
-\frac{A \cdot B}{\|A\|\|B\|}
-\]
+$$
+\text{Similarity}(A,B) = \frac{A \cdot B}{\|A\| \, \|B\|}
+$$
 
-A higher similarity score generally indicates that two vectors point in a more similar direction.
-
-This allows the system to retrieve contract sections that are semantically related to the user's question.
+A higher similarity score generally indicates that two vectors point in a more similar direction. This allows the system to retrieve contract sections that are semantically related to the user's question.
 
 ---
 
@@ -548,9 +533,7 @@ This allows the system to retrieve contract sections that are semantically relat
 
 Since procurement contracts may contain confidential business information, data isolation and secure API configuration are important considerations.
 
-The system incorporates tenant identifiers into its ingestion and query workflows.
-
-Key considerations include:
+The system incorporates tenant identifiers into its ingestion and query workflows. Key considerations include:
 
 - Associate uploaded contracts with their respective tenant IDs.
 - Filter retrieved contract chunks by tenant ID.
@@ -559,7 +542,7 @@ Key considerations include:
 - Validate uploaded document types and request data.
 - Avoid exposing sensitive contract content in application logs.
 
-**Important:** Passing a tenant ID in a request is not, by itself, authentication or authorization. Production deployments should verify tenant identity using authenticated user credentials and enforce access control at the database and application levels.
+> **Important:** Passing a tenant ID in a request is not, by itself, authentication or authorization. Production deployments should verify tenant identity using authenticated user credentials and enforce access control at the database and application levels.
 
 ---
 
@@ -596,11 +579,7 @@ The project can be extended with additional capabilities to make contract analys
 - **Frontend Integration:** Build a complete Next.js interface for document management, contract search, and risk analysis.
 - **Document Export:** Allow users to export contract summaries and risk reports.
 
-## Important Disclaimer
-
-This project is designed to assist with contract information retrieval and preliminary risk analysis.
-
-AI-generated responses may be incomplete or inaccurate and should not be treated as professional legal advice. Contract interpretations, legal obligations, and risk assessments should be reviewed by a qualified legal professional before making business or legal decisions.
+---
 
 ---
 
