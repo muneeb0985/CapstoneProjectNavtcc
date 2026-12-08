@@ -720,25 +720,3 @@ The project can be extended with additional capabilities:
     risk reports.
 
 ------------------------------------------------------------------------
-
-## Important Disclaimer
-
-This project is an AI-assisted contract search and analysis tool. Its
-outputs may be incomplete, inaccurate, or missing important legal
-context. It should not be treated as legal advice or as a substitute for
-review by a qualified legal professional. Users should verify important
-findings against the original contract and consult an appropriate legal
-expert before making legal or business decisions.
-
-------------------------------------------------------------------------
-
-```{=html}
-<p align="center">
-```
-`<strong>`{=html}Built with Python, FastAPI, Vector Search, and
-RAG`</strong>`{=html} `<br />`{=html} `<em>`{=html}Making complex
-procurement contracts easier to search, understand, and
-review.`</em>`{=html}
-```{=html}
-</p>
-```
