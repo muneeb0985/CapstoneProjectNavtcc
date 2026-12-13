@@ -1,937 +1,616 @@
-# ⚖️ Contract Audit & Legal Risk Analysis Engine
+# 🌸 Iris Flower Classification Using K-Nearest Neighbors (KNN)
+### Supervised Machine Learning | Multi-Class Classification
 
-<div align="center">
+A supervised machine learning project that classifies iris flowers into three different species using the **K-Nearest Neighbors (KNN)** algorithm and **Scikit-learn**.
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![RAG](https://img.shields.io/badge/AI-RAG-8A2BE2?style=for-the-badge)
-![FastEmbed](https://img.shields.io/badge/Embeddings-FastEmbed-FF8C00?style=for-the-badge)
-![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Groq](https://img.shields.io/badge/LLM-Groq-000000?style=for-the-badge)
-![Status](https://img.shields.io/badge/Project-In%20Development-blue?style=for-the-badge)
+The model analyzes four numerical measurements of an iris flower — sepal length, sepal width, petal length, and petal width — to predict its species.
 
-### AI-Powered Contract Intelligence and Legal Risk Analysis
+This project demonstrates a fundamental machine learning workflow, covering dataset exploration, feature preparation, model training, prediction, and performance evaluation.
 
-An AI-powered contract intelligence backend that helps organizations search procurement contracts, retrieve relevant clauses, ask natural-language questions, and identify potential contractual risks using Retrieval-Augmented Generation (RAG).
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
+  <img src="https://img.shields.io/badge/Algorithm-KNN-7952B3?style=for-the-badge" alt="KNN"/>
+  <img src="https://img.shields.io/badge/Problem-Multi--Class%20Classification-0D6EFD?style=for-the-badge" alt="Classification"/>
+  <img src="https://img.shields.io/badge/Status-Completed-198754?style=for-the-badge" alt="Completed"/>
+</p>
 
-**Built with Python, FastAPI, FastEmbed, PostgreSQL, pgvector, and Groq.**
-
-</div>
+<p align="center">
+  <strong>Internship Project • Supervised Learning • Classification • Model Evaluation</strong>
+</p>
 
 ---
 
-## 📑 Table of Contents
+## 📌 Table of Contents
 
 - [Overview](#-overview)
 - [Problem Statement](#-problem-statement)
 - [Project Objectives](#-project-objectives)
-- [Core Features](#-core-features)
-- [System Architecture](#-system-architecture)
-- [End-to-End Workflow](#-end-to-end-workflow)
-- [RAG Pipeline](#-rag-pipeline)
+- [Dataset](#-dataset)
 - [Technology Stack](#-technology-stack)
-- [Database and Vector Storage](#-database-and-vector-storage)
-- [API Documentation](#-api-documentation)
-- [Security and Multi-Tenant Isolation](#-security-and-multi-tenant-isolation)
-- [Installation and Setup](#-installation-and-setup)
-- [Running the Application](#-running-the-application)
-- [Example Use Cases](#-example-use-cases)
 - [Project Structure](#-project-structure)
-- [Technical Concepts Demonstrated](#-technical-concepts-demonstrated)
-- [Future Enhancements](#-future-enhancements)
-- [Important Disclaimer](#-important-disclaimer)
-- [About the Project](#-about-the-project)
+- [Getting Started](#-getting-started)
+- [Machine Learning Workflow](#-machine-learning-workflow)
+- [Understanding KNN](#-understanding-the-knn-algorithm)
+- [Model Configuration](#-model-configuration)
+- [Results and Evaluation](#-results-and-evaluation)
+- [Future Improvements](#-future-improvements)
+- [Learning Outcomes](#-learning-outcomes)
+- [License](#-license)
 
 ---
 
 ## 📖 Overview
 
-The **Contract Audit & Legal Risk Analysis Engine** is an AI-powered backend designed to make procurement contracts easier to search, review, and understand.
+**Iris Flower Classification** is a supervised machine learning project that predicts the species of an iris flower based on its physical measurements.
 
-Important information in a contract is often distributed across multiple pages and sections. Manually locating obligations, payment conditions, termination clauses, and potential risks can be time-consuming.
+The project implements the **K-Nearest Neighbors (KNN)** algorithm, a distance-based classification technique that identifies the nearest data points and predicts the class based on their majority vote.
 
-This system addresses that problem by allowing users to upload PDF contracts and ask questions about their contents using natural language.
+The classifier uses four input features:
 
-The application uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant contract information before generating an AI-powered response.
+- Sepal Length
+- Sepal Width
+- Petal Length
+- Petal Width
 
-Instead of sending an entire contract to an LLM, the system searches for relevant sections and uses the retrieved content as context for answering questions.
+Based on these measurements, the model predicts one of three iris species:
 
-### How It Works
+- Iris-setosa
+- Iris-versicolor
+- Iris-virginica
 
-The system follows an end-to-end document intelligence pipeline:
+The project uses the built-in Iris dataset provided by Scikit-learn and demonstrates the essential steps involved in developing and evaluating a machine learning classification model.
 
-1. Accepts procurement contracts in PDF format.
-2. Extracts text from uploaded documents.
-3. Divides extracted text into smaller, overlapping chunks.
-4. Generates vector embeddings using FastEmbed.
-5. Stores document chunks, metadata, and embeddings in PostgreSQL with pgvector.
-6. Converts user questions into vector embeddings.
-7. Retrieves relevant contract sections through semantic search.
-8. Sends the retrieved context to an LLM through the Groq API.
-9. Generates context-based answers and potential risk observations.
+### Project Highlights
 
-### Information the System Helps Identify
-
-- Termination conditions.
-- Liability limitations.
-- Payment obligations.
-- Contract duration.
-- Renewal conditions.
-- Confidentiality clauses.
-- Vendor responsibilities.
-- Indemnification provisions.
-- Potential contractual risks.
-
-**Main Goal:** Reduce manual contract-review effort by combining semantic search with AI-powered analysis.
-
----
-
-## ⚠️ Problem Statement
-
-Reviewing lengthy procurement contracts manually can be difficult and time-consuming.
-
-Important contractual information may be spread across different sections, making it challenging to identify specific obligations and conditions quickly.
-
-For example, a procurement officer reviewing a software services agreement may need to find:
-
-- What happens if the vendor fails to deliver?
-- Can either party terminate the agreement?
-- What is the maximum liability of the vendor?
-- Are there any automatic renewal conditions?
-- What happens if confidential information is disclosed?
-
-Traditional keyword searches may fail when the contract uses different terminology from the user's question.
-
-### Traditional Search vs. RAG-Based Contract Analysis
-
-| Traditional Document Search | RAG-Based Contract Analysis |
+| Component | Implementation |
 |---|---|
-| Primarily depends on matching keywords. | Searches based on semantic meaning. |
-| Users may need to know exact terminology. | Users can ask questions in natural language. |
-| Often requires manually opening relevant sections. | Automatically retrieves relevant contract passages. |
-| Does not inherently generate contextual answers. | Uses an LLM to generate context-based responses. |
-| Manual interpretation is required. | Helps explain relevant clauses and potential risks. |
-
-### 💡 Proposed Solution
-
-The project uses a Retrieval-Augmented Generation architecture to connect contract documents with natural-language question answering.
-
-It combines three major components:
-
-**1. Document Processing**
-
-- Extracts text from uploaded PDF contracts.
-- Divides lengthy documents into manageable chunks.
-- Preserves document information and metadata.
-
-**2. Semantic Retrieval**
-
-- Generates embeddings using FastEmbed.
-- Stores vectors using PostgreSQL and pgvector.
-- Retrieves relevant contract sections based on query similarity.
-
-**3. AI-Powered Analysis**
-
-- Sends retrieved contract sections to the Groq API.
-- Generates answers based on available contract evidence.
-- Identifies potential contractual risks.
-- Provides supporting references when available.
-
-> **Important:** The system assists with contract review and information retrieval. It does not independently determine legal compliance or replace qualified legal professionals.
+| Programming Language | Python |
+| Machine Learning Library | Scikit-learn |
+| Algorithm | K-Nearest Neighbors |
+| Learning Type | Supervised Learning |
+| Problem Type | Multi-Class Classification |
+| Dataset | Iris Flower Dataset |
+| Input Features | 4 |
+| Target Classes | 3 |
+| Training Data | 80% |
+| Testing Data | 20% |
+| Evaluation Metric | Accuracy |
 
 ---
 
-## 🎯 Project Objectives
+## 🎯 Problem Statement
 
-The main objectives of the Contract Audit & Legal Risk Analysis Engine are:
+Given four numerical measurements of an iris flower, the objective is to predict which species the flower belongs to.
 
-- Build an AI-powered contract intelligence backend.
-- Process procurement contracts in PDF format.
-- Extract and organize contractual information.
-- Implement intelligent document chunking.
-- Generate vector embeddings using FastEmbed.
-- Implement semantic search using pgvector.
-- Build a Retrieval-Augmented Generation pipeline.
-- Integrate an LLM through the Groq API.
-- Answer natural-language questions about contracts.
-- Identify potential contractual risks from retrieved evidence.
-- Support tenant-based document retrieval.
-- Expose document processing and querying through REST APIs.
+The model analyzes the relationship between flower measurements and their corresponding species labels to classify previously unseen samples.
 
----
+This is a **multi-class classification problem** because the model must choose one class from three possible categories.
 
-## 🚀 Core Features
+### Expected Output
 
-### 1. Contract Document Ingestion
-
-The application accepts procurement contracts in PDF format through the backend API.
-
-**Capabilities:**
-
-- Accept PDF documents.
-- Extract text from uploaded contracts.
-- Process document content page by page.
-- Capture metadata such as contract title, vendor, contract value, and tenant ID.
-- Prepare extracted content for semantic retrieval.
-
-### 2. Intelligent Text Chunking
-
-Long contract documents are divided into smaller text segments to make retrieval more effective.
-
-**Capabilities:**
-
-- Split extracted text into manageable chunks.
-- Use overlapping chunks to preserve context between neighboring sections.
-- Prepare document content for embedding generation.
-- Improve retrieval of relevant contractual information.
-
-**Why Chunking Matters**
-
-Sending an entire contract to an LLM can be inefficient and may exceed context limitations.
-
-Chunking allows the system to retrieve only the sections relevant to a user's question.
-
-### 3. Local Vector Embedding Generation
-
-The system uses **FastEmbed** to generate dense vector representations of contract text.
-
-**Capabilities:**
-
-- Generate embeddings locally.
-- Convert document chunks into numerical vector representations.
-- Generate embeddings for user queries.
-- Support similarity-based document retrieval.
-
-Embeddings represent the semantic meaning of text as numerical vectors, allowing the system to compare documents and questions based on meaning rather than exact wording.
-
-### 4. Semantic Search
-
-The system retrieves relevant contract sections based on the meaning of a question instead of relying only on exact keyword matches.
-
-**Example Question:**
-
-> What happens if the vendor fails to deliver the services?
-
-The retrieval process can identify relevant sections about:
-
-- Service obligations.
-- Breach conditions.
-- Penalties.
-- Vendor responsibilities.
-- Termination provisions.
-
-This is useful even when the contract uses different terminology from the user's question.
-
-### 5. AI-Powered Contract Analysis
-
-The system uses the Groq API to generate responses from retrieved contract information.
-
-**Capabilities:**
-
-- Analyze retrieved contract sections.
-- Answer natural-language questions.
-- Identify potential contractual risks.
-- Explain relevant obligations and conditions.
-- Include supporting contract references or citations when available in the retrieved context.
-
-### 6. Multi-Tenant Data Isolation
-
-The query endpoint accepts a tenant identifier to scope document retrieval.
-
-**Capabilities:**
-
-- Associate contract records with tenant metadata.
-- Include tenant information during semantic retrieval.
-- Scope query results to the requested tenant's contract data.
-- Support separation of contract information between different tenants.
-
-### 7. RESTful API Backend
-
-FastAPI provides endpoints for document ingestion and semantic querying.
-
-**Capabilities:**
-
-- PDF upload endpoint.
-- Contract query endpoint.
-- Pydantic request validation.
-- Interactive Swagger API documentation.
-- JSON-based communication with a frontend.
+| Input | Prediction |
+|---|---|
+| Sepal Length | Numerical Measurement |
+| Sepal Width | Numerical Measurement |
+| Petal Length | Numerical Measurement |
+| Petal Width | Numerical Measurement |
+| **Predicted Output** | **Iris Species** |
 
 ---
 
-## 🏗️ System Architecture
+## 🚀 Project Objectives
 
-The application follows a modular architecture that separates document ingestion, vector retrieval, database storage, and LLM-based analysis.
+The main objectives of this project are:
 
-### High-Level Architecture
+- Understand the fundamentals of supervised machine learning.
+- Explore and understand the Iris dataset.
+- Implement the K-Nearest Neighbors algorithm using Scikit-learn.
+- Separate input features from target labels.
+- Split the dataset into training and testing sets.
+- Train a classification model using training data.
+- Generate predictions for unseen samples.
+- Evaluate classification performance using accuracy.
+- Understand how distance-based classification works.
 
-```text
-                  NEXT.JS FRONTEND
-                         |
-                  HTTP / JSON / File
-                         |
-                         v
-+------------------------------------------------------+
-|                   FASTAPI BACKEND                    |
-|                                                      |
-|  +------------------------+  +---------------------+ |
-|  | INGESTION PIPELINE     |  | SEMANTIC QUERY      | |
-|  |                        |  | ENGINE              | |
-|  | 1. PDF Text Extraction |  |                     | |
-|  | 2. Text Chunking       |  | 1. Query Embedding  | |
-|  | 3. Embedding Generation|  | 2. Vector Search    | |
-|  |                        |  | 3. Context Retrieval| |
-|  +------------+-----------+  | 4. Context Building | |
-|               |              +----------+----------+ |
-+---------------|-------------------------|------------+
-                |                         |
-                v                         v
-     +----------------------+   +----------------------+
-     | VECTOR STORAGE       |   | GROQ API             |
-     |                      |   |                      |
-     | PostgreSQL           |   | LLM Response         |
-     | + pgvector           |   | Generation           |
-     |                      |   |                      |
-     | Contract Metadata    |   | Context-Based Answers|
-     | Document Chunks      |   | Risk Observations    |
-     | Vector Embeddings    |   |                      |
-     +----------------------+   +----------------------+
+---
+
+## 🌼 Dataset
+
+The project uses the classic **Iris Flower Dataset**, which is loaded directly from Scikit-learn using the `load_iris()` function.
+
+### Loading the Dataset
+
+```python
+from sklearn.datasets import load_iris
+
+iris = load_iris()
 ```
 
-### Architecture Explanation
+### Dataset Overview
 
-| Component | Responsibility |
+| Property | Description |
 |---|---|
-| Next.js Frontend | Provides the user interface for contract uploads and queries. |
-| FastAPI | Handles API requests and coordinates backend operations. |
-| Document Ingestion | Extracts and prepares PDF contract content. |
-| Text Chunking | Divides documents into smaller overlapping sections. |
-| FastEmbed | Generates vector embeddings from text. |
-| PostgreSQL | Stores document information and metadata. |
-| pgvector | Stores and searches vector embeddings. |
-| Semantic Retrieval | Finds contract sections relevant to user questions. |
-| Groq API | Generates AI responses using retrieved context. |
+| Dataset Name | Iris Flower Dataset |
+| Total Samples | 150 |
+| Input Features | 4 |
+| Target Classes | 3 |
+| Problem Type | Multi-Class Classification |
+| Data Type | Numerical |
+| Dataset Source | Scikit-learn |
 
----
+### Input Features
 
-## 🔄 End-to-End Workflow
+Each flower is represented using four numerical measurements.
 
-The application follows two major workflows: document ingestion and contract querying.
-
-### 1. Document Ingestion Workflow
-
-When a user uploads a contract, the system processes it and prepares it for semantic search.
-
-```text
-       User Uploads PDF
-              |
-              v
-        FastAPI Endpoint
-              |
-              v
-       PDF Text Extraction
-              |
-              v
-        Text Processing
-              |
-              v
-        Text Chunking
-              |
-              v
-     Generate Embeddings
-          (FastEmbed)
-              |
-              v
-       PostgreSQL Database
-              |
-              v
-         pgvector Storage
-              |
-              v
-      Contract Ready for Search
-```
-
-### 2. Contract Query Workflow
-
-When a user asks a question, the system retrieves relevant contract sections before generating an answer.
-
-```text
-        User Question
-              |
-              v
-        FastAPI Endpoint
-              |
-              v
-       Query Embedding
-          (FastEmbed)
-              |
-              v
-       Semantic Vector Search
-              |
-              v
-      Retrieve Relevant Chunks
-              |
-              v
-       Build Context
-              |
-              v
-           Groq API
-              |
-              v
-      Generate AI Response
-              |
-              v
-       Return Answer to User
-```
-
-### Complete Workflow Summary
-
-| Stage | Operation |
+| Feature | Description |
 |---|---|
-| 1 | Upload PDF contract |
-| 2 | Extract document text |
-| 3 | Divide text into chunks |
-| 4 | Generate embeddings |
-| 5 | Store vectors and metadata |
-| 6 | Receive a natural-language question |
-| 7 | Generate query embedding |
-| 8 | Retrieve relevant contract sections |
-| 9 | Send context to Groq |
-| 10 | Generate and return an answer |
+| Sepal Length | Length of the flower's sepal |
+| Sepal Width | Width of the flower's sepal |
+| Petal Length | Length of the flower's petal |
+| Petal Width | Width of the flower's petal |
 
----
+### Target Classes
 
-## 🧠 RAG Pipeline
+The dataset contains three different iris species:
 
-Retrieval-Augmented Generation (RAG) is the central AI technique used in this project.
-
-It combines information retrieval with language generation to produce answers grounded in retrieved contract content.
-
-### What Is RAG?
-
-RAG is an approach in which an AI system first retrieves relevant information from an external knowledge source and then uses that information to generate a response.
-
-In this project:
-
-- The knowledge source consists of uploaded procurement contracts.
-- FastEmbed generates vector representations.
-- PostgreSQL and pgvector store and retrieve relevant information.
-- Groq generates responses using the retrieved contract context.
-
-### RAG Pipeline Components
-
-**1. Document Loading**
-
-PDF contracts are uploaded and their text is extracted.
-
-**2. Text Splitting**
-
-The extracted text is divided into smaller overlapping chunks.
-
-**3. Embedding Generation**
-
-FastEmbed converts document chunks into numerical vectors.
-
-**4. Vector Storage**
-
-PostgreSQL with pgvector stores embeddings alongside document chunks and metadata.
-
-**5. Query Processing**
-
-The user's question is converted into an embedding using the same embedding model.
-
-**6. Semantic Retrieval**
-
-The system searches for document chunks with similar semantic meaning.
-
-**7. Context Construction**
-
-Retrieved chunks are combined into relevant context for the language model.
-
-**8. Response Generation**
-
-The Groq API uses the retrieved context to generate a natural-language answer.
-
-### RAG vs. Traditional LLM Querying
-
-| Traditional LLM Querying | Retrieval-Augmented Generation |
+| Label | Species |
 |---|---|
-| Uses the model's existing knowledge. | Retrieves information from uploaded contracts. |
-| May not know private contract contents. | Can use private document content as context. |
-| May produce unsupported answers. | Grounds responses in retrieved evidence when available. |
-| Does not automatically search uploaded documents. | Searches relevant document chunks before generation. |
+| 0 | Iris-setosa |
+| 1 | Iris-versicolor |
+| 2 | Iris-virginica |
 
-**Key Idea:** The LLM does not need to receive the entire contract. It receives the relevant retrieved sections needed to answer the user's question.
+### Iris Flower Species
+
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Irissetosa1.jpg/320px-Irissetosa1.jpg" width="30%" alt="Iris Setosa"/>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Blue_Flag%2C_Ottawa.jpg/320px-Blue_Flag%2C_Ottawa.jpg" width="30%" alt="Iris Versicolor"/>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Iris_virginica.jpg/320px-Iris_virginica.jpg" width="30%" alt="Iris Virginica"/>
+</p>
+
+<p align="center">
+  <sub>Iris-setosa • Iris-versicolor • Iris-virginica</sub>
+</p>
 
 ---
 
 ## 🛠️ Technology Stack
 
-The project combines backend development, vector search, document processing, and AI-powered language generation.
+The project uses Python and Scikit-learn to implement the machine learning classification workflow.
 
-| Technology | Category | Purpose |
-|---|---|---|
-| Python 3.10+ | Programming Language | Backend and AI development |
-| FastAPI | Backend Framework | REST API development |
-| FastEmbed | Embedding Framework | Local vector embedding generation |
-| PostgreSQL | Database | Persistent document and metadata storage |
-| pgvector | Vector Extension | Vector storage and similarity search |
-| Groq | LLM API | Context-based response generation |
-| Next.js | Frontend Framework | User interface |
+### Technologies & Libraries
 
-### Core Technical Concepts
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
+</p>
 
-- Retrieval-Augmented Generation (RAG)
-- Large Language Models (LLMs)
-- Vector Embeddings
-- Semantic Search
-- Document Processing
-- Text Chunking
-- Vector Similarity Search
-- PostgreSQL Database Management
-- Multi-Tenant Data Isolation
-- REST API Development
-
----
-
-## 🗄️ Database and Vector Storage
-
-The application uses **PostgreSQL with pgvector** as its database and vector storage layer.
-
-PostgreSQL stores contract information, document chunks, and associated metadata, while pgvector supports similarity-based searches using vector embeddings.
-
-### Database Responsibilities
-
-| Data Category | Purpose |
+| Technology / Library | Purpose |
 |---|---|
-| Contract Metadata | Stores information about uploaded contracts. |
-| Document Chunks | Stores extracted and divided contract text. |
-| Vector Embeddings | Stores numerical representations of document chunks. |
-| Tenant Information | Associates contract data with tenant identifiers. |
-| Contract Attributes | Maintains available details such as title, vendor, and contract value. |
-
-### Why pgvector?
-
-Traditional database searches primarily rely on exact values and keyword matching.
-
-pgvector allows the application to search for similar vector representations, making it possible to retrieve contract passages based on semantic meaning.
-
-### Database Workflow
-
-```text
-       Extracted Contract Text
-                |
-                v
-          Text Chunking
-                |
-                v
-       FastEmbed Embeddings
-                |
-                v
-       PostgreSQL + pgvector
-                |
-                v
-       Store Chunks and Vectors
-                |
-                v
-        Semantic Similarity Search
-```
-
----
-
-## 🔌 API Documentation
-
-FastAPI provides REST endpoints for interacting with the contract intelligence backend.
-
-### Main API Operations
-
-| Operation | Purpose |
-|---|---|
-| PDF Upload | Accepts and processes procurement contracts. |
-| Contract Query | Accepts natural-language questions and retrieves relevant contract information. |
-
-### API Documentation Interface
-
-FastAPI provides interactive Swagger documentation for testing and exploring available endpoints.
-
-Once the backend is running, open:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-*Note: Exact endpoint paths, HTTP methods, and request fields depend on the implemented API routes.*
-
----
-
-## 🔐 Security and Multi-Tenant Isolation
-
-The application includes tenant-aware document retrieval to help separate contract information belonging to different organizations.
-
-### Multi-Tenant Approach
-
-- Associate uploaded contract records with tenant metadata.
-- Include tenant identifiers during document retrieval.
-- Restrict semantic search to the requested tenant's contract data.
-- Prevent unrelated tenant documents from being included in query context.
-
-**Important:** Tenant filtering must be enforced on the backend and database query path. A tenant identifier supplied by a client should not be treated as proof of authorization. Production deployment should also implement authentication and authorization controls.
-
----
-
-## 🚀 Installation and Setup
-
-Follow these steps to prepare the application for local development.
-
-### Prerequisites
-
-Make sure the following tools are installed:
-
-- Python 3.10 or later
-- PostgreSQL
-- pgvector PostgreSQL extension
-- Git
-- Node.js and npm (for the Next.js frontend)
-
-### 1. Clone the Repository
-
-```bash
-git clone <your-repository-url>
-```
-
-Navigate to the project directory:
-
-```bash
-cd Contract-Audit-Legal-Risk-Analysis-Engine
-```
-
-### 2. Backend Setup
-
-Navigate to the backend directory:
-
-```bash
-cd backend
-```
-
-Create a virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Activate the virtual environment.
-
-**Windows:**
-
-```bash
-venv\Scripts\activate
-```
-
-**Linux / macOS:**
-
-```bash
-source venv/bin/activate
-```
-
-Install the required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Database Setup
-
-1. Install and start PostgreSQL.
-2. Create the application database.
-3. Enable the pgvector extension.
-4. Configure the database connection used by the backend.
-5. Ensure the required tables and vector columns are available.
-
-To enable pgvector in the database, run:
-
-```sql
-CREATE EXTENSION IF NOT EXISTS vector;
-```
-
-### 4. Configure Groq
-
-Obtain an API key from Groq and configure it according to the backend's configuration requirements.
-
-Do not expose API keys in frontend code or commit credentials to version control.
-
-### 5. Frontend Setup
-
-If the frontend is maintained in a separate directory, navigate to it:
-
-```bash
-cd frontend
-```
-
-Install the frontend dependencies:
-
-```bash
-npm install
-```
-
----
-
-## ▶️ Running the Application
-
-The backend and frontend can be started separately during local development.
-
-### 1. Start the FastAPI Backend
-
-Navigate to the backend directory and activate the virtual environment.
-
-Run:
-
-```bash
-uvicorn main:app --reload
-```
-
-The backend will be available at:
-
-```text
-http://127.0.0.1:8000
-```
-
-Swagger API documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-*Note: This command assumes the FastAPI application entry point is `main.py`. Adjust it according to your actual project structure.*
-
-### 2. Start the Next.js Frontend
-
-Open another terminal and navigate to the frontend directory.
-
-Run:
-
-```bash
-npm run dev
-```
-
-Open the local URL displayed in the terminal to access the frontend.
-
-*Note: Actual commands and directory names depend on your repository configuration.*
-
----
-
-## 💼 Example Use Cases
-
-The Contract Audit & Legal Risk Analysis Engine can assist with reviewing different sections of procurement contracts.
-
-### 1. Vendor Delivery Obligations
-
-**Question:**
-
-"What happens if the vendor fails to deliver the services?"
-
-**Relevant Information to Retrieve:**
-
-- Delivery obligations.
-- Service-level requirements.
-- Breach conditions.
-- Penalty provisions.
-- Termination conditions.
-
-### 2. Contract Termination
-
-**Question:**
-
-"Under what conditions can the agreement be terminated?"
-
-**Relevant Information to Retrieve:**
-
-- Termination clauses.
-- Notice periods.
-- Breach-related termination conditions.
-- Rights of both parties.
-
-### 3. Liability Analysis
-
-**Question:**
-
-"What is the maximum liability of the vendor?"
-
-**Relevant Information to Retrieve:**
-
-- Limitation of liability.
-- Liability caps.
-- Exceptions to liability limitations.
-- Indemnification provisions.
-
-### 4. Payment Obligations
-
-**Question:**
-
-"What are the payment terms mentioned in the contract?"
-
-**Relevant Information to Retrieve:**
-
-- Payment schedules.
-- Invoice requirements.
-- Payment deadlines.
-- Late payment conditions.
-
-### 5. Contract Renewal
-
-**Question:**
-
-"Does this contract include automatic renewal?"
-
-**Relevant Information to Retrieve:**
-
-- Contract duration.
-- Renewal conditions.
-- Notice requirements.
-- Expiration provisions.
+| **Python 3.x** | Main programming language |
+| **Scikit-learn** | Machine learning implementation |
+| `sklearn.datasets` | Loads the Iris dataset |
+| `sklearn.model_selection` | Splits data into training and testing sets |
+| `sklearn.neighbors` | Provides the KNN classifier |
+| `sklearn.metrics` | Evaluates model accuracy |
+
+### Machine Learning Concepts
+
+- Supervised Learning
+- K-Nearest Neighbors (KNN)
+- Multi-Class Classification
+- Feature Selection
+- Training and Testing Data
+- Distance-Based Classification
+- Model Training
+- Prediction
+- Performance Evaluation
 
 ---
 
 ## 📂 Project Structure
 
-The following is an illustrative structure showing how the application components can be organized.
+The project follows a simple structure centered around the main Python implementation.
 
 ```text
-Contract-Audit-Legal-Risk-Analysis-Engine/
+iris-knn-classifier/
 │
-├── backend/
-│   │
-│   ├── main.py
-│   │
-│   ├── api/
-│   │   └── ...
-│   │
-│   ├── services/
-│   │   ├── document_processor.py
-│   │   ├── text_chunker.py
-│   │   ├── embedding_service.py
-│   │   ├── retrieval_service.py
-│   │   └── rag_service.py
-│   │
-│   ├── database/
-│   │   └── ...
-│   │
-│   ├── models/
-│   │   └── ...
-│   │
-│   ├── requirements.txt
-│   └── ...
+├── iris_knn.py
 │
-├── frontend/
-│   ├── app/
-│   ├── components/
-│   ├── services/
-│   ├── package.json
-│   └── ...
+├── requirements.txt
 │
-├── README.md
-└── ...
+└── README.md
 ```
 
-*Note: This structure is illustrative. Replace it with the actual directory and file names used in your repository.*
+### File Description
 
----
-
-## 🧪 Technical Concepts Demonstrated
-
-This project demonstrates several important concepts in AI engineering and software development.
-
-### 1. Retrieval-Augmented Generation
-
-RAG combines document retrieval with language generation to provide responses based on external information.
-
-### 2. Vector Embeddings
-
-Embeddings convert text into numerical representations that capture semantic meaning.
-
-### 3. Semantic Search
-
-Semantic search retrieves information based on meaning rather than relying only on exact keyword matches.
-
-### 4. Text Chunking
-
-Chunking divides lengthy documents into smaller sections to improve retrieval and context management.
-
-### 5. Vector Database
-
-pgvector enables similarity searches over numerical vector representations stored in PostgreSQL.
-
-### 6. Large Language Models
-
-LLMs generate natural-language responses using the contract information retrieved by the RAG pipeline.
-
-### 7. Multi-Tenant Architecture
-
-Tenant-based filtering helps separate document retrieval between different organizations.
-
-### 8. REST API Development
-
-FastAPI provides endpoints that allow the frontend and backend to communicate through HTTP requests and JSON responses.
-
----
-
-## 🔮 Future Enhancements
-
-The project can be extended with additional functionality, including:
-
-- Support for DOCX and additional document formats.
-- Advanced clause classification.
-- Automated risk scoring and severity categorization.
-- Contract comparison between different versions.
-- Clause-level highlighting and references.
-- More advanced document metadata extraction.
-- Hybrid search combining keyword and vector retrieval.
-- RAG evaluation and retrieval quality measurement.
-- Improved tenant authentication and authorization.
-- Contract summaries and executive reports.
-- Document version management.
-- Exportable contract audit reports.
-
----
-
-## ⚖️ Important Disclaimer
-
-The Contract Audit & Legal Risk Analysis Engine is designed as an AI-assisted document search and contract review tool.
-
-Its responses and risk observations are generated using retrieved document content and an external language model.
-
-AI-generated results may be incomplete or inaccurate. They should not be treated as definitive legal advice, legal compliance decisions, or a substitute for professional legal review.
-
-Users should verify important findings against the original contract and consult qualified legal professionals before making legal or business decisions.
-
----
-
-## 👨‍💻 About the Project
-
-**Contract Audit & Legal Risk Analysis Engine** is an AI-powered application focused on making lengthy procurement contracts easier to search, understand, and review.
-
-The project combines document processing, vector embeddings, semantic retrieval, and large language models into a Retrieval-Augmented Generation pipeline.
-
-It demonstrates practical AI engineering concepts by connecting uploaded contract documents with natural-language question answering and potential legal risk identification.
-
-### Project Information
-
-| Detail | Description |
+| File | Responsibility |
 |---|---|
-| Project Name | Contract Audit & Legal Risk Analysis Engine |
-| Category | AI Engineering / LegalTech |
-| Programming Language | Python 3.10+ |
-| Backend | FastAPI |
-| Frontend | Next.js |
-| Embedding Framework | FastEmbed |
-| Vector Storage | PostgreSQL + pgvector |
-| LLM Provider | Groq |
-| Core Architecture | Retrieval-Augmented Generation |
-| Project Status | In Development |
+| `iris_knn.py` | Contains the KNN classification implementation and evaluation workflow. |
+| `requirements.txt` | Lists the required Python dependencies. |
+| `README.md` | Provides project documentation and setup instructions. |
 
 ---
 
-<div align="center">
+## ⚙️ Getting Started
 
-**Built with Python, FastAPI, FastEmbed, PostgreSQL, pgvector, and Groq.**
+Follow these steps to run the project on your local machine.
 
-</div>
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Python 3.x
+- pip package manager
+- Git
+- A code editor such as Visual Studio Code
+
+### 1. Clone the Repository
+
+Replace the repository URL with your actual GitHub repository URL.
+
+```bash
+git clone https://github.com/your-username/iris-knn-classifier.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd iris-knn-classifier
+```
+
+### 3. Create a Virtual Environment
+
+Creating a virtual environment helps keep project dependencies separate.
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+**Windows**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+Install Scikit-learn:
+
+```bash
+pip install scikit-learn
+```
+
+Alternatively, create a `requirements.txt` file containing:
+
+```text
+scikit-learn
+```
+
+Then install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the Project
+
+```bash
+python iris_knn.py
+```
+
+---
+
+## 🔄 Machine Learning Workflow
+
+The project follows a standard supervised machine learning pipeline.
+
+### Workflow Overview
+
+```text
+                 IRIS DATASET
+                      |
+                      v
+               DATASET LOADING
+                      |
+                      v
+               FEATURE SELECTION
+                      |
+                      v
+              TRAIN-TEST SPLITTING
+                      |
+              +-------+-------+
+              |               |
+              v               v
+         TRAINING DATA    TESTING DATA
+              |
+              v
+         INITIALIZE KNN
+             (K = 5)
+              |
+              v
+          MODEL FITTING
+              |
+              v
+        PREDICT TEST DATA
+              |
+              v
+       COMPARE PREDICTIONS
+        WITH ACTUAL LABELS
+              |
+              v
+        CALCULATE ACCURACY
+              |
+              v
+         MODEL EVALUATION
+```
+
+### Implementation
+
+The following code demonstrates the complete classification workflow.
+
+```python
+from sklearn.datasets import load_iris
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+
+iris = load_iris()
+
+X = iris.data
+y = iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+model = KNeighborsClassifier(n_neighbors=5)
+
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+accuracy = accuracy_score(y_test, y_pred)
+
+print(f"KNN Model Accuracy: {accuracy * 100:.2f}%")
+```
+
+### Step-by-Step Explanation
+
+**1. Load the Dataset**
+
+```python
+iris = load_iris()
+```
+
+Loads the Iris dataset from Scikit-learn.
+
+**2. Separate Features and Labels**
+
+```python
+X = iris.data
+y = iris.target
+```
+
+- `X` contains the four flower measurements.
+- `y` contains the corresponding species labels.
+
+**3. Split the Dataset**
+
+```python
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+```
+
+Divides the dataset into:
+
+- **80% Training Data:** Used to fit the classifier.
+- **20% Testing Data:** Used to evaluate its predictions.
+
+**4. Initialize the KNN Classifier**
+
+```python
+model = KNeighborsClassifier(n_neighbors=5)
+```
+
+Creates a KNN classifier that considers the five nearest neighbors when predicting a flower's species.
+
+**5. Fit the Model**
+
+```python
+model.fit(X_train, y_train)
+```
+
+Provides the training samples and their corresponding labels to the KNN classifier.
+
+**6. Generate Predictions**
+
+```python
+y_pred = model.predict(X_test)
+```
+
+Predicts the species labels for the testing samples.
+
+**7. Evaluate Model Performance**
+
+```python
+accuracy = accuracy_score(y_test, y_pred)
+```
+
+Compares the predicted labels with the actual labels and calculates the classification accuracy.
+
+---
+
+## 🧠 Understanding the KNN Algorithm
+
+**K-Nearest Neighbors (KNN)** is a supervised machine learning algorithm used for classification and regression problems.
+
+It works by identifying the closest training samples to a new data point and using their information to make a prediction.
+
+### How KNN Works
+
+1. Receive a new data point that needs classification.
+2. Calculate its distance from the training data points.
+3. Identify the K nearest neighbors.
+4. Examine the class labels of those neighbors.
+5. Assign the class with the highest number of votes.
+
+### Example: K = 5
+
+Suppose the model identifies the following five nearest neighbors:
+
+| Neighbor | Species |
+|---|---|
+| Neighbor 1 | Iris-setosa |
+| Neighbor 2 | Iris-versicolor |
+| Neighbor 3 | Iris-setosa |
+| Neighbor 4 | Iris-setosa |
+| Neighbor 5 | Iris-virginica |
+
+The predicted class is **Iris-setosa** because it receives the highest number of votes.
+
+### Euclidean Distance
+
+KNN commonly uses Euclidean distance to measure the distance between two data points.
+
+The formula is:
+
+\[
+d(x,y)=\sqrt{\sum_{i=1}^{n}(x_i-y_i)^2}
+\]
+
+Where:
+
+- `x` represents one data point.
+- `y` represents another data point.
+- `n` represents the number of features.
+- `d` represents the calculated distance.
+
+In this project, the classifier uses Scikit-learn's default Euclidean distance configuration.
+
+---
+
+## ⚙️ Model Configuration
+
+The KNN classifier uses the following configuration:
+
+| Parameter | Value |
+|---|---|
+| Algorithm | K-Nearest Neighbors |
+| Number of Neighbors (`k`) | 5 |
+| Distance Metric | Euclidean |
+| Training Split | 80% |
+| Testing Split | 20% |
+| Random State | 42 |
+| Evaluation Metric | Accuracy |
+
+### Why K = 5?
+
+The model considers five nearest neighbors when making a prediction.
+
+Using five neighbors allows the classifier to make decisions based on multiple nearby samples rather than relying on only one observation.
+
+The value of K can also be changed to experiment with different classification results.
+
+---
+
+## 📊 Results and Evaluation
+
+<details>
+<summary><strong>View Model Evaluation Results</strong></summary>
+
+### Reported Model Performance
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Reported%20Accuracy-80.00%25-success?style=for-the-badge" alt="Reported Model Accuracy"/>
+</p>
+
+The reported KNN classifier accuracy for this experiment is **80%**.
+
+### Evaluation Summary
+
+| Metric | Result |
+|---|---:|
+| Total Dataset Samples | 150 |
+| Training Samples | 120 |
+| Testing Samples | 30 |
+| Correct Predictions | 24 |
+| Incorrect Predictions | 6 |
+| Reported Accuracy | 80.00% |
+
+### Result Interpretation
+
+The reported result demonstrates how KNN uses distances between flower measurements to classify samples into different species.
+
+In this experiment, 24 out of 30 testing samples were classified correctly.
+
+**Note:** The accuracy represents the reported experiment and is not a guarantee of performance on other datasets or future samples.
+
+</details>
+
+---
+
+## 🔮 Future Improvements
+
+The project can be extended by exploring additional machine learning techniques and evaluation methods.
+
+- [ ] **Hyperparameter Tuning:** Experiment with different values of K to identify a suitable number of neighbors.
+- [ ] **Cross-Validation:** Implement k-fold cross-validation for more reliable evaluation.
+- [ ] **Confusion Matrix:** Analyze correct and incorrect predictions for each species.
+- [ ] **Additional Evaluation Metrics:** Calculate precision, recall, and F1-score.
+- [ ] **Data Visualization:** Visualize feature distributions and classification results using Matplotlib.
+- [ ] **Feature Scaling:** Apply standardization or normalization and compare the effect on distance-based predictions.
+- [ ] **Model Comparison:** Compare KNN with SVM, Decision Tree, and Logistic Regression.
+- [ ] **Interactive Prediction:** Develop a simple interface for entering flower measurements and receiving predictions.
+
+---
+
+## 📚 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Understanding the fundamentals of supervised machine learning.
+- Loading and exploring datasets using Scikit-learn.
+- Separating numerical features from target labels.
+- Preparing training and testing datasets.
+- Implementing the K-Nearest Neighbors algorithm.
+- Understanding distance-based classification.
+- Fitting machine learning classifiers.
+- Generating predictions for unseen samples.
+- Evaluating classification performance using accuracy.
+- Understanding the basic machine learning development workflow.
+
+---
+
+## 📄 License
+
+This project is intended for educational and learning purposes.
+
+---
+
+<p align="center">
+  <strong>Internship Project | Machine Learning</strong>
+</p>
+
+<p align="center">
+  <em>Learning Machine Learning Through Practical Implementation. 🌸</em>
+</p>
+
+<p align="center">
+  ⭐ If you find this project interesting, consider giving the repository a star!
+</p>
