@@ -1,25 +1,16 @@
 # ⚖️ AI-Powered Contract Audit & Legal Risk Analysis System
 
-### Intelligent Contract Analysis | RAG | Semantic Search | AI-Powered Risk Assessment
+### Intelligent Contract Analysis | Retrieval-Augmented Generation (RAG) | Semantic Search | AI-Powered Risk Assessment
 
 An AI-powered contract analysis system designed to simplify the review, understanding, and comparison of legal and business contracts using **Natural Language Processing (NLP)**, **Retrieval-Augmented Generation (RAG)**, and **Large Language Models (LLMs)**.
 
-The application allows users to upload PDF contracts, extract and process document content, identify potential risks, ask questions using natural language, and compare contractual information through AI-generated analysis.
+The system allows users to upload PDF contracts, extract and process document content, identify potential risks, ask questions in natural language, and compare contractual information through AI-generated analysis.
 
-Built with **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, and Groq**, the system combines document processing, vector embeddings, semantic retrieval, and generative AI in a unified backend application.
+Built with **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, and Groq**, the application combines document processing, vector embeddings, semantic retrieval, and generative AI in a unified backend solution.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
-  <img src="https://img.shields.io/badge/pgvector-Vector%20Search-336791?style=for-the-badge" alt="pgvector"/>
-  <img src="https://img.shields.io/badge/Sentence%20Transformers-Embeddings-7952B3?style=for-the-badge" alt="Sentence Transformers"/>
-  <img src="https://img.shields.io/badge/Groq-LLM%20Integration-F55036?style=for-the-badge" alt="Groq"/>
-</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python"/>   \<img src="[https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" alt="FastAPI"/>   \<img src="[https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" alt="PostgreSQL"/>   \<img src="[https://img.shields.io/badge/pgvector-Vector_Search-336791?style=for-the-badge](https://img.shields.io/badge/pgvector-Vector_Search-336791?style=for-the-badge)" alt="pgvector"/>   \<img src="[https://img.shields.io/badge/Sentence_Transformers-Embeddings-7952B3?style=for-the-badge](https://img.shields.io/badge/Sentence_Transformers-Embeddings-7952B3?style=for-the-badge)" alt="Sentence Transformers"/>   \<img src="[https://img.shields.io/badge/Groq-LLM_Integration-F55036?style=for-the-badge](https://img.shields.io/badge/Groq-LLM_Integration-F55036?style=for-the-badge)" alt="Groq"/>   \<img src="[https://img.shields.io/badge/LangChain-Integration-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white](https://img.shields.io/badge/LangChain-Integration-1C3C3C?style=for-the-badge\&logo=langchain\&logoColor=white)" alt="LangChain"/> \</p>
 
-<p align="center">
-  <strong>Contract Intelligence • Semantic Retrieval • Legal Risk Analysis • Generative AI</strong>
-</p>
+\<p align="center">   \<strong>Contract Intelligence • Semantic Retrieval • Legal Risk Analysis • Generative AI\</strong> \</p>
 
 ---
 
@@ -31,7 +22,7 @@ Built with **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, and G
 - [Key Features](#-key-features)
 - [Technology Stack](#-technology-stack)
 - [System Architecture](#-system-architecture)
-- [AI and RAG Pipeline](#-ai-and-rag-pipeline)
+- [RAG Pipeline](#-rag-pipeline)
 - [Database Design](#-database-design)
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
@@ -49,41 +40,47 @@ Built with **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, and G
 
 ## 📖 Overview
 
-Reviewing lengthy legal contracts manually can be challenging for organizations, especially when agreements contain complex clauses, financial obligations, liability conditions, penalties, and termination requirements.
+Legal and business contracts often contain lengthy clauses, financial obligations, liability conditions, penalties, and termination requirements. Reviewing these documents manually can be time-consuming, especially when organizations need to analyze or compare multiple agreements.
 
-The **AI-Powered Contract Audit & Legal Risk Analysis System** addresses this challenge by combining intelligent document processing with semantic search and generative AI.
+The **AI-Powered Contract Audit & Legal Risk Analysis System** addresses this challenge through intelligent document processing, semantic search, and generative AI.
 
-Users can upload PDF contracts containing legal and business information. The application extracts the document text, divides it into smaller chunks, generates numerical embeddings, and stores the resulting information in PostgreSQL using the pgvector extension.
+Users can upload PDF contracts, which are processed through the following workflow:
 
-When a user submits a question, the system converts it into an embedding and searches for the most relevant contract sections. The retrieved content is then provided to a Groq-hosted LLM to generate a contextual response.
+1. Extract text from PDF pages using `pypdf`.
+2. Divide the extracted content into smaller text chunks.
+3. Generate numerical embeddings using Sentence Transformers.
+4. Store contract information, chunks, and embeddings in PostgreSQL with pgvector.
+5. Retrieve relevant contract sections through vector similarity search.
+6. Send the retrieved context to a Groq-hosted LLM.
+7. Generate contextual answers and preliminary risk assessments.
 
-The application also provides preliminary contract safety scoring and AI-assisted comparison of two contracts.
+The application also supports AI-assisted comparison of two contracts, helping users understand important financial, liability, and contractual differences.
 
 ### Project Highlights
 
-| Component | Implementation |
-|---|---|
-| Programming Language | Python |
-| Backend Framework | FastAPI |
-| Database | PostgreSQL |
-| Vector Extension | pgvector |
-| Database Connectivity | asyncpg |
-| PDF Processing | pypdf |
-| Embedding Framework | Sentence Transformers |
-| Embedding Model | all-MiniLM-L6-v2 |
-| Embedding Dimensions | 384 |
-| LLM Integration | Groq |
-| LLM Framework | LangChain Groq |
-| Configured LLM | openai/gpt-oss-120b |
-| Retrieval Method | Vector Similarity Search |
-| Retrieved Context | Top 3 Relevant Chunks |
-| Supported Documents | PDF |
+| Component                 | Implementation           |
+| ------------------------- | ------------------------ |
+| Programming Language      | Python                   |
+| Backend Framework         | FastAPI                  |
+| Database                  | PostgreSQL               |
+| Vector Database Extension | pgvector                 |
+| Database Connectivity     | asyncpg                  |
+| PDF Processing            | pypdf                    |
+| Embedding Framework       | Sentence Transformers    |
+| Embedding Model           | all-MiniLM-L6-v2         |
+| Embedding Dimensions      | 384                      |
+| LLM Provider              | Groq                     |
+| LLM Integration           | LangChain Groq           |
+| Configured LLM            | openai/gpt-oss-120b      |
+| Retrieval Method          | Vector Similarity Search |
+| Retrieved Context         | Top 3 Relevant Chunks    |
+| Supported Document Format | PDF                      |
 
 ---
 
 ## 🎯 Problem Statement
 
-Businesses regularly handle contracts containing important information about financial responsibilities, vendor agreements, liability, penalties, expiration dates, and termination conditions.
+Businesses regularly work with contracts containing important information about financial responsibilities, vendor agreements, liability, penalties, expiration dates, and termination conditions.
 
 Manually reviewing these documents creates several challenges:
 
@@ -100,7 +97,7 @@ This project provides an AI-assisted contract analysis workflow that:
 
 1. Accepts PDF contract uploads.
 2. Extracts text from individual document pages.
-3. Splits extracted content into smaller text chunks.
+3. Divides extracted content into smaller chunks.
 4. Generates vector embeddings for semantic retrieval.
 5. Retrieves relevant contract sections based on user questions.
 6. Uses an LLM to generate contextual answers.
@@ -109,13 +106,28 @@ This project provides an AI-assisted contract analysis workflow that:
 
 ---
 
+## 🎯 Project Objectives
+
+The main objectives of this project are:
+
+- Automate the initial processing of PDF contracts.
+- Make contract information easier to search and understand.
+- Implement semantic search using vector embeddings.
+- Apply RAG to generate answers based on retrieved contract content.
+- Identify potentially risky contractual information.
+- Compare two contracts using AI-generated analysis.
+- Organize contract information using a relational database.
+- Support tenant-based contract data retrieval.
+
+---
+
 ## 🚀 Key Features
 
 ### 1. PDF Contract Upload
 
-Upload PDF contracts along with their associated information.
+Users can upload PDF contracts along with their associated information.
 
-The upload endpoint accepts:
+The upload process supports:
 
 - Contract title.
 - Vendor name.
@@ -123,13 +135,13 @@ The upload endpoint accepts:
 - PDF document.
 - Tenant identifier.
 
-The application extracts text from the PDF using `pypdf` and stores the document information in PostgreSQL.
+After receiving the document, the application extracts its content, generates embeddings, performs preliminary AI analysis when available, and stores the processed information in PostgreSQL.
 
 ### 2. PDF Text Extraction
 
-The system processes PDF documents page by page.
+The system processes PDF documents page by page using `pypdf`.
 
-Extracted text is collected and associated with its original page number, allowing the application to preserve page-level information for subsequent retrieval.
+Extracted text is associated with its original page number, helping preserve page-level information for subsequent retrieval and citation.
 
 **Technology:** `pypdf`
 
@@ -139,32 +151,32 @@ Long documents are divided into smaller sections to support embedding generation
 
 The main API uses character-based chunking:
 
-| Parameter | Value |
-|---|---:|
-| Chunk Size | 1,000 characters |
-| Chunk Overlap | 200 characters |
-| Page Tracking | Enabled |
+| Parameter     |            Value |
+| ------------- | ---------------: |
+| Chunk Size    | 1,000 characters |
+| Chunk Overlap |   200 characters |
+| Page Tracking |          Enabled |
 
 The separate PDF utility module provides another chunking implementation:
 
-| Parameter | Value |
-|---|---:|
-| Chunk Size | 500 words |
-| Chunk Overlap | 50 words |
-| Chunk Index | Maintained |
+| Parameter     |      Value |
+| ------------- | ---------: |
+| Chunk Size    |  500 words |
+| Chunk Overlap |   50 words |
+| Chunk Index   | Maintained |
 | Page Tracking | Maintained |
 
-Each chunk is processed to generate its own vector embedding.
+Each generated chunk can be processed independently to create its own vector embedding.
 
 ### 4. Text Embedding Generation
 
 The application uses the pretrained Sentence Transformer model:
 
-`all-MiniLM-L6-v2`
+**Model:** `all-MiniLM-L6-v2`
 
-It converts document chunks and user queries into 384-dimensional numerical vectors.
+This model converts document chunks and user queries into 384-dimensional numerical vectors.
 
-These embeddings represent semantic information and allow the system to retrieve relevant content based on meaning rather than exact keyword matching.
+These embeddings represent semantic information and allow the application to retrieve relevant content based on meaning rather than relying only on exact keyword matching.
 
 ### 5. Semantic Contract Search
 
@@ -172,11 +184,11 @@ The application uses PostgreSQL and pgvector to perform vector similarity search
 
 When a user submits a question:
 
-- The question is converted into an embedding.
-- The embedding is compared with stored contract chunk embeddings.
-- Relevant chunks are ranked by cosine distance.
-- The three closest chunks are retrieved.
-- The retrieved content is prepared for AI analysis.
+1. The question is converted into an embedding.
+2. The embedding is compared with stored contract chunk embeddings.
+3. Relevant chunks are ranked using cosine distance.
+4. The three closest matching chunks are retrieved.
+5. Retrieved content is prepared for AI analysis.
 
 ### 6. AI-Powered Question Answering
 
@@ -195,13 +207,13 @@ The application retrieves relevant document sections and sends them to the Groq 
 
 ### 7. Contract Safety Scoring
 
-The system provides a preliminary safety score between 0 and 100, together with a short explanation.
+The system provides a preliminary safety score between 0 and 100, together with an explanation.
 
 The current implementation supports:
 
 - LLM-generated safety scores during contract upload when Groq is available.
 - A default score when AI analysis is unavailable.
-- Basic keyword-based risk detection when retrieving contracts that do not already have a safety score.
+- Basic keyword-based risk detection when retrieving contracts without an existing safety score.
 
 ### 8. AI-Powered Contract Comparison
 
@@ -214,13 +226,15 @@ The Groq LLM is instructed to compare the selected contracts across several area
 - Risk and Liability Variance.
 - Bottom-line Recommendation.
 
-The result is an AI-generated comparison highlighting differences between the two contracts.
+The result is an AI-generated comparison highlighting important differences between the two contracts.
+
+The current implementation compares the first two retrieved contract records.
 
 ### 9. Tenant-Based Data Retrieval
 
 The application includes tenant identifiers in its contract storage and retrieval workflow.
 
-Tenant information is used by the contract listing, upload, and semantic query operations to identify the relevant tenant's data.
+Tenant information is used by contract listing, upload, and semantic query operations to identify the relevant tenant's data.
 
 ---
 
@@ -228,25 +242,26 @@ Tenant information is used by the contract listing, upload, and semantic query o
 
 ### Backend Technologies
 
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| FastAPI | REST API development |
-| Pydantic | Request validation and data models |
-| asyncpg | Asynchronous PostgreSQL connectivity |
-| PostgreSQL | Relational data storage |
-| pgvector | Vector storage and similarity search |
-| python-dotenv | Environment variable management |
+| Technology    | Purpose                              |
+| ------------- | ------------------------------------ |
+| Python        | Main programming language            |
+| FastAPI       | REST API development                 |
+| Pydantic      | Request validation and data models   |
+| asyncpg       | Asynchronous PostgreSQL connectivity |
+| PostgreSQL    | Relational data storage              |
+| pgvector      | Vector storage and similarity search |
+| python-dotenv | Environment variable management      |
+| Uvicorn       | ASGI development server              |
 
 ### AI and Document Processing
 
-| Technology | Purpose |
-|---|---|
-| Sentence Transformers | Text embedding generation |
-| all-MiniLM-L6-v2 | Pretrained embedding model |
-| Groq | Hosted LLM inference |
-| LangChain Groq | Integration with Groq models |
-| pypdf | PDF text extraction |
+| Technology            | Purpose                      |
+| --------------------- | ---------------------------- |
+| Sentence Transformers | Text embedding generation    |
+| all-MiniLM-L6-v2      | Pretrained embedding model   |
+| Groq                  | Hosted LLM inference         |
+| LangChain Groq        | Integration with Groq models |
+| pypdf                 | PDF text extraction          |
 
 ### Core Concepts
 
@@ -271,61 +286,63 @@ The application follows a document ingestion, vector retrieval, and AI generatio
 ### High-Level Architecture
 
 ```text
-                   USER / CLIENT
-                         |
-                         v
-                  FASTAPI BACKEND
-                         |
-          +--------------+--------------+
-          |              |              |
-          v              v              v
-      PDF UPLOAD      QUERY API     COMPARE API
-          |              |              |
-          v              v              v
-     TEXT EXTRACTION  QUERY TEXT    CONTRACT DATA
-          |              |              |
-          v              v              |
-      TEXT CHUNKING   QUERY EMBEDDING   |
-          |              |              |
-          v              v              |
-     EMBEDDING       VECTOR SEARCH      |
-     GENERATION          |              |
-          |              v              |
-          v          TOP 3 CHUNKS       |
-          |              |              |
-          v              v              v
-          +-------- POSTGRESQL --------+
-                         |
-                       pgvector
-                         |
-                         v
-                   RETRIEVED DATA
-                         |
-                         v
-                      GROQ LLM
-                         |
-                         v
-                  AI-GENERATED OUTPUT
+                     USER / CLIENT
+                           |
+                           v
+                    FASTAPI BACKEND
+                           |
+           +---------------+---------------+
+           |               |               |
+           v               v               v
+       PDF UPLOAD       QUERY API      COMPARE API
+           |               |               |
+           v               v               v
+     TEXT EXTRACTION   QUERY TEXT     CONTRACT DATA
+           |               |               |
+           v               v               |
+      TEXT CHUNKING   QUERY EMBEDDING       |
+           |               |               |
+           v               v               |
+      EMBEDDING       VECTOR SEARCH         |
+      GENERATION           |                |
+           |               v                |
+           |          TOP 3 CHUNKS          |
+           |               |                |
+           +---------------+----------------+
+                           |
+                           v
+                      POSTGRESQL
+                           |
+                         pgvector
+                           |
+                           v
+                     RETRIEVED DATA
+                           |
+                           v
+                        GROQ LLM
+                           |
+                           v
+                   AI-GENERATED OUTPUT
 ```
 
 ### Architecture Components
 
-| Component | Responsibility |
-|---|---|
-| FastAPI | Handles API requests and application logic |
-| PDF Processor | Extracts text from uploaded PDF documents |
-| Text Chunker | Divides documents into smaller sections |
-| Sentence Transformer | Generates 384-dimensional embeddings |
-| PostgreSQL | Stores contract records and document chunks |
-| pgvector | Performs vector similarity searches |
-| Groq LLM | Generates contextual answers and contract analysis |
-| asyncpg | Handles asynchronous database operations |
+| Component            | Responsibility                                     |
+| -------------------- | -------------------------------------------------- |
+| FastAPI              | Handles API requests and application logic         |
+| PDF Processor        | Extracts text from uploaded PDF documents          |
+| Text Chunker         | Divides documents into smaller sections            |
+| Sentence Transformer | Generates 384-dimensional embeddings               |
+| PostgreSQL           | Stores contract records and document chunks        |
+| pgvector             | Performs vector similarity searches                |
+| Groq LLM             | Generates contextual answers and contract analysis |
+| asyncpg              | Handles asynchronous database operations           |
 
 ---
 
-## 🧠 AI and RAG Pipeline
+## 🧠 RAG Pipeline
 
-The project implements a retrieval-based question-answering workflow using document embeddings and a generative AI model.
+The project implements a Retrieval-Augmented Generation workflow using document embeddings, semantic retrieval, and a generative AI model.
 
 ### 1. Document Ingestion
 
@@ -333,7 +350,7 @@ When a user uploads a PDF contract:
 
 1. FastAPI receives the uploaded document.
 2. `pypdf` extracts text from each page.
-3. The extracted page content is combined.
+3. The extracted page content is collected.
 4. The document is divided into smaller chunks.
 5. Sentence Transformers generates document embeddings.
 6. Contract details are saved in PostgreSQL.
@@ -395,7 +412,7 @@ The `<=>` operator calculates cosine distance between vectors. A smaller distanc
 
 ### 4. Context Preparation
 
-The retrieved chunks are combined into a single context containing:
+The retrieved chunks are combined into a context containing:
 
 - Contract text.
 - Original page numbers.
@@ -420,43 +437,43 @@ The model generates a response using the supplied context.
 ### RAG Workflow
 
 ```text
-             PDF CONTRACT
-                   |
-                   v
-             PDF EXTRACTION
-                   |
-                   v
-              TEXT CHUNKING
-                   |
-                   v
-           EMBEDDING GENERATION
-                   |
-                   v
-             VECTOR STORAGE
-                   |
-                   |
-             USER QUESTION
-                   |
-                   v
-            QUERY EMBEDDING
-                   |
-                   v
-           SEMANTIC RETRIEVAL
-                   |
-                   v
-           TOP 3 RELEVANT CHUNKS
-                   |
-                   v
-            CONTEXT PREPARATION
-                   |
-                   v
-                 GROQ
-                   |
-                   v
-            AI-GENERATED ANSWER
-                   |
-                   v
-                CITATIONS
+                PDF CONTRACT
+                      |
+                      v
+                PDF EXTRACTION
+                      |
+                      v
+                 TEXT CHUNKING
+                      |
+                      v
+              EMBEDDING GENERATION
+                      |
+                      v
+                 VECTOR STORAGE
+                      |
+                      |
+                 USER QUESTION
+                      |
+                      v
+                QUERY EMBEDDING
+                      |
+                      v
+                SEMANTIC RETRIEVAL
+                      |
+                      v
+              TOP 3 RELEVANT CHUNKS
+                      |
+                      v
+                CONTEXT PREPARATION
+                      |
+                      v
+                    GROQ
+                      |
+                      v
+               AI-GENERATED ANSWER
+                      |
+                      v
+                  CITATIONS
 ```
 
 ---
@@ -471,44 +488,44 @@ Two main tables are automatically initialized when the FastAPI application start
 
 Stores the primary information associated with each uploaded contract.
 
-| Column | Description |
-|---|---|
-| `id` | Unique contract identifier |
-| `tenant_id` | Tenant identifier |
-| `title` | Contract title |
-| `vendor` | Vendor name |
-| `value` | Contract value |
-| `content` | Complete extracted contract text |
-| `safety_score` | Contract safety score |
-| `rationale` | Explanation of the safety score |
-| `expiration_date` | Contract expiration date |
-| `embedding` | 384-dimensional document embedding |
-| `created_at` | Contract creation timestamp |
+| Column            | Description                        |
+| ----------------- | ---------------------------------- |
+| `id`              | Unique contract identifier         |
+| `tenant_id`       | Tenant identifier                  |
+| `title`           | Contract title                     |
+| `vendor`          | Vendor name                        |
+| `value`           | Contract value                     |
+| `content`         | Complete extracted contract text   |
+| `safety_score`    | Contract safety score              |
+| `rationale`       | Explanation of the safety score    |
+| `expiration_date` | Contract expiration date           |
+| `embedding`       | 384-dimensional document embedding |
+| `created_at`      | Contract creation timestamp        |
 
 ### 2. Contract Chunks Table
 
-Stores the individual text sections extracted from uploaded contracts.
+Stores individual text sections extracted from uploaded contracts.
 
-| Column | Description |
-|---|---|
-| `id` | Unique chunk identifier |
-| `contract_id` | Associated contract ID |
-| `tenant_id` | Tenant identifier |
-| `page_number` | Original PDF page number |
-| `chunk_text` | Extracted text section |
-| `embedding` | 384-dimensional chunk embedding |
+| Column        | Description                     |
+| ------------- | ------------------------------- |
+| `id`          | Unique chunk identifier         |
+| `contract_id` | Associated contract ID          |
+| `tenant_id`   | Tenant identifier               |
+| `page_number` | Original PDF page number        |
+| `chunk_text`  | Extracted text section          |
+| `embedding`   | 384-dimensional chunk embedding |
 
 ### Database Relationship
 
 ```text
-             CONTRACTS
-                 |
-                 | 1
-                 |
-                 | N
-                 |
-                 v
-          CONTRACT_CHUNKS
+              CONTRACTS
+                  |
+                  | 1
+                  |
+                  | N
+                  |
+                  v
+            CONTRACT_CHUNKS
 ```
 
 A single contract can contain multiple document chunks.
@@ -521,7 +538,7 @@ The foreign key uses `ON DELETE CASCADE`, meaning dependent chunks are deleted w
 
 ## 📂 Project Structure
 
-The following structure represents the modules shown in the provided implementation.
+The following structure represents the modules described in the implementation. Adjust filenames if your repository uses a different structure.
 
 ```text
 contract-audit-system/
@@ -547,16 +564,14 @@ contract-audit-system/
 
 ### Module Responsibilities
 
-| File | Description |
-|---|---|
-| `main.py` | Application startup, database initialization, PDF uploads, contract listing, semantic querying, and contract comparison. |
-| `pdf_processor.py` | Provides separate PDF extraction, word-based chunking, and embedding generation utilities. |
-| `reset_db.py` | Development utility that drops the contracts table and its dependent data. |
-| `requirements.txt` | Contains the Python dependencies. |
-| `.env` | Stores database connection details and the Groq API key. |
-| `README.md` | Project documentation. |
-
-*Update the filenames if your actual repository uses different names.*
+| File               | Description                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `main.py`          | Application startup, database initialization, PDF uploads, contract listing, semantic querying, and contract comparison. |
+| `pdf_processor.py` | Provides separate PDF extraction, word-based chunking, and embedding generation utilities.                               |
+| `reset_db.py`      | Development utility that drops the contracts table and its dependent data.                                               |
+| `requirements.txt` | Contains the Python dependencies.                                                                                        |
+| `.env`             | Stores database connection details and the Groq API key.                                                                 |
+| `README.md`        | Project documentation.                                                                                                   |
 
 ---
 
@@ -652,7 +667,9 @@ CREATE EXTENSION IF NOT EXISTS vector;
 
 The application also attempts to enable the extension automatically during startup.
 
-### 6. Configure Environment Variables
+---
+
+## 🔑 Environment Configuration
 
 Create a `.env` file in the project root:
 
@@ -664,7 +681,11 @@ GROQ_API_KEY=your_groq_api_key
 
 Replace the example values with your actual PostgreSQL credentials and Groq API key.
 
-**Important:** Never commit your `.env` file or expose your API key in a public repository.
+**Important:**
+
+- Never commit your `.env` file to GitHub.
+- Do not expose API keys or database credentials in a public repository.
+- Use secure configuration when deploying the application.
 
 ---
 
@@ -700,10 +721,10 @@ FastAPI automatically generates interactive API documentation.
 
 After starting the application, open:
 
-| Documentation | URL |
-|---|---|
-| Swagger UI | `http://127.0.0.1:8000/docs` |
-| ReDoc | `http://127.0.0.1:8000/redoc` |
+| Documentation | URL                           |
+| ------------- | ----------------------------- |
+| Swagger UI    | `http://127.0.0.1:8000/docs`  |
+| ReDoc         | `http://127.0.0.1:8000/redoc` |
 
 Swagger UI allows you to:
 
@@ -720,16 +741,16 @@ Swagger UI allows you to:
 
 The backend provides endpoints for contract management, PDF uploading, semantic search, and contract comparison.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/contracts` | Retrieves contracts for a tenant. |
-| GET | `/api/contracts` | Alternative contract retrieval route. |
-| POST | `/contracts/upload` | Uploads and processes a PDF contract. |
-| POST | `/api/upload` | Alternative upload route. |
-| POST | `/query` | Performs semantic search and AI question answering. |
-| POST | `/api/query` | Alternative query route. |
-| POST | `/compare` | Compares two selected contracts. |
-| POST | `/api/compare` | Alternative comparison route. |
+| Method | Endpoint            | Description                                         |
+| ------ | ------------------- | --------------------------------------------------- |
+| GET    | `/contracts`        | Retrieves contracts for a tenant.                   |
+| GET    | `/api/contracts`    | Alternative contract retrieval route.               |
+| POST   | `/contracts/upload` | Uploads and processes a PDF contract.               |
+| POST   | `/api/upload`       | Alternative upload route.                           |
+| POST   | `/query`            | Performs semantic search and AI question answering. |
+| POST   | `/api/query`        | Alternative query route.                            |
+| POST   | `/compare`          | Compares two selected contracts.                    |
+| POST   | `/api/compare`      | Alternative comparison route.                       |
 
 ### 1. Retrieve Contracts
 
@@ -761,11 +782,11 @@ POST /contracts/upload
 
 **Query Parameters**
 
-| Parameter | Description |
-|---|---|
-| `title` | Contract title |
-| `vendor` | Vendor name |
-| `value` | Contract value |
+| Parameter | Description    |
+| --------- | -------------- |
+| `title`   | Contract title |
+| `vendor`  | Vendor name    |
+| `value`   | Contract value |
 
 **Request Header**
 
@@ -814,7 +835,7 @@ POST /query
 
 The response contains an answer and citation information associated with the retrieved document chunks.
 
-*The example is illustrative; actual answers, page numbers, and similarity scores depend on the uploaded contracts.*
+*The example is illustrative. Actual answers, page numbers, and similarity scores depend on the uploaded contracts.*
 
 ### 4. Compare Contracts
 
@@ -860,13 +881,13 @@ risk_score = 100 - safety_score
 The application currently uses the following classification:
 
 | Safety Score | Risk Category |
-|---|---|
-| 70–100 | Low |
-| 0–69 | High |
+| ------------ | ------------- |
+| 70–100       | Low           |
+| 0–69         | High          |
 
 ### Risk Detection Methods
 
-**LLM-Based Analysis**
+**1. LLM-Based Analysis**
 
 When the Groq LLM is available, the application sends extracted contract content for analysis and requests:
 
@@ -874,7 +895,7 @@ When the Groq LLM is available, the application sends extracted contract content
 - A short explanation.
 - An expiration date.
 
-**Keyword-Based Fallback**
+**2. Keyword-Based Fallback**
 
 When a contract does not already have a safety score, the contract listing endpoint checks for certain risk-related phrases:
 
@@ -887,13 +908,13 @@ If one or more of these phrases are detected, the fallback assigns a lower safet
 
 Otherwise, it assigns a default score.
 
-**Important:** These scoring methods are preliminary and do not constitute a complete legal risk assessment or verified legal advice.
+**Important:** These scoring methods are preliminary. They do not constitute a complete legal risk assessment or verified legal advice.
 
 ---
 
 ## 🔐 Security and Reliability Considerations
 
-The current implementation provides basic tenant-based data retrieval, but additional controls should be implemented before production deployment.
+The current implementation provides basic tenant-based data retrieval. Additional controls should be implemented before production deployment.
 
 Recommended improvements include:
 
@@ -954,18 +975,20 @@ Through this project, I gained practical experience in:
 
 This project is intended for educational and development purposes.
 
-AI-generated contract analysis and risk scores are preliminary assessments and may contain inaccuracies or incomplete interpretations. They should not be considered legal advice or a replacement for review by a qualified legal professional.
+AI-generated contract analysis and risk scores are preliminary assessments and may contain inaccuracies, incomplete interpretations, or missing contractual context.
+
+The results should not be considered legal advice or a replacement for review by a qualified legal professional. Always have important contractual decisions reviewed by an appropriate legal expert.
 
 ---
 
-<p align="center">
-  <strong>AI • RAG • NLP • Semantic Search • Contract Intelligence</strong>
-</p>
+\<p align="center">
+&#x20; \<strong>AI • RAG • NLP • Semantic Search • Contract Intelligence\</strong>
+\</p>
 
-<p align="center">
-  <em>Making Contract Analysis More Intelligent Through AI. ⚖️</em>
-</p>
+\<p align="center">
+&#x20; \<em>Making Contract Analysis More Intelligent Through AI. ⚖️\</em>
+\</p>
 
-<p align="center">
-  ⭐ If you find this project interesting, consider giving the repository a star!
-</p>
+\<p align="center">
+&#x20; ⭐ If you find this project interesting, consider giving the repository a star!
+\</p>
