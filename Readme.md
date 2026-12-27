@@ -1,12 +1,12 @@
 # ⚖️ AI-Powered Contract Audit & Legal Risk Analysis System
 
-### Intelligent Contract Analysis | Retrieval-Augmented Generation (RAG) | Semantic Search | AI-Powered Risk Assessment
+### Intelligent Contract Analysis | Retrieval-Augmented Generation | Semantic Search | AI-Powered Risk Assessment
 
-An AI-powered contract analysis system that helps users review, understand, and compare legal and business contracts using **Natural Language Processing (NLP)**, **Retrieval-Augmented Generation (RAG)**, and **Large Language Models (LLMs)**.
+An AI-powered contract analysis system designed to help users understand, search, evaluate, and compare legal and business contracts using **Natural Language Processing (NLP), Retrieval-Augmented Generation (RAG), Vector Embeddings, and Large Language Models (LLMs).**
 
-The system allows users to upload PDF contracts, extract document content, identify potential risks, ask questions using natural language, and compare contractual information through AI-generated analysis.
+The system allows users to upload PDF contracts, extract their contents, identify potentially risky clauses, ask questions using natural language, and compare contractual information through AI-generated analysis.
 
-Built using **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, LangChain, and Groq**, the application combines document processing, vector embeddings, semantic retrieval, and generative AI into a unified backend solution.
+Built with **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, LangChain, and Groq**, this project combines document processing, semantic retrieval, and generative AI into a unified backend application.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -51,25 +51,26 @@ Built using **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, Lang
 
 Legal and business contracts often contain lengthy clauses, financial obligations, liability conditions, penalties, and termination requirements.
 
-Reviewing these documents manually can be time-consuming, particularly when organizations need to analyze multiple agreements or find specific contractual information.
+Reviewing these documents manually can be time-consuming, especially when organizations need to analyze multiple agreements or locate specific contractual information.
 
-The **AI-Powered Contract Audit & Legal Risk Analysis System** addresses this problem through intelligent document processing, semantic search, and Retrieval-Augmented Generation.
+The **AI-Powered Contract Audit & Legal Risk Analysis System** addresses these challenges through intelligent document processing, semantic search, and Retrieval-Augmented Generation (RAG).
 
 Users can upload PDF contracts and interact with their contents through natural-language questions.
 
 ### How It Works
 
-1. Users upload a PDF contract.
-2. The system extracts text from individual PDF pages using `pypdf`.
-3. Extracted content is divided into smaller text chunks.
-4. Sentence Transformers generates numerical embeddings.
-5. Contract information, chunks, and embeddings are stored in PostgreSQL using pgvector.
-6. When a user asks a question, the system converts it into an embedding.
-7. Semantic search retrieves the three most relevant contract sections.
-8. Retrieved information is provided to a Groq-hosted LLM.
-9. The LLM generates a contextual answer based on the retrieved contract content.
+1. A user uploads a PDF contract.
+2. FastAPI receives the document.
+3. The system extracts text from individual PDF pages using `pypdf`.
+4. Extracted content is divided into smaller text chunks.
+5. Sentence Transformers generates numerical embeddings.
+6. Contract information, chunks, and embeddings are stored in PostgreSQL using pgvector.
+7. When a user asks a question, the system converts it into an embedding.
+8. Semantic search retrieves the three most relevant contract sections.
+9. Retrieved information is provided to a Groq-hosted LLM.
+10. The LLM generates a contextual answer using the retrieved contract information.
 
-The application also supports AI-assisted contract comparison to highlight differences in financial obligations, liability, and other contractual conditions.
+The system also supports AI-assisted contract comparison to highlight differences in financial obligations, liability, and other contractual conditions.
 
 ### Project Highlights
 
@@ -78,7 +79,7 @@ The application also supports AI-assisted contract comparison to highlight diffe
 | Programming Language | Python |
 | Backend Framework | FastAPI |
 | Database | PostgreSQL |
-| Vector Extension | pgvector |
+| Vector Database Extension | pgvector |
 | Database Connectivity | asyncpg |
 | PDF Processing | pypdf |
 | Embedding Framework | Sentence Transformers |
@@ -119,7 +120,7 @@ This project provides an AI-assisted contract analysis workflow that:
 7. Produces preliminary safety scores and risk explanations.
 8. Compares two contracts and highlights important differences.
 
-The goal is to make contract information easier to access, understand, and analyze.
+The main goal is to make contractual information easier to access, understand, search, and analyze.
 
 ---
 
@@ -132,7 +133,7 @@ The main objectives of this project are:
 - Implement semantic search using vector embeddings.
 - Apply RAG to generate answers based on retrieved contract content.
 - Identify potentially risky contractual information.
-- Compare two contracts using AI-generated analysis.
+- Compare contracts using AI-generated analysis.
 - Organize contract information using a relational database.
 - Support tenant-based contract data retrieval.
 - Maintain page-level information for retrieved document sections.
@@ -194,7 +195,7 @@ The application uses the pretrained Sentence Transformer model:
 
 This model converts document chunks and user queries into **384-dimensional numerical vectors**.
 
-These embeddings represent semantic information and allow the application to retrieve relevant content based on meaning rather than depending only on exact keyword matching.
+These embeddings represent semantic information and allow the application to retrieve relevant content based on meaning rather than relying only on exact keyword matching.
 
 ### 5. Semantic Contract Search
 
@@ -212,7 +213,7 @@ When a user submits a question:
 
 Users can ask natural-language questions about uploaded contracts.
 
-Example questions:
+**Example questions:**
 
 - What are the termination conditions?
 - What are the financial obligations?
@@ -244,7 +245,7 @@ The Groq LLM is instructed to compare selected contracts across several areas:
 - Risk and Liability Variance.
 - Bottom-line Recommendation.
 
-The result is an AI-generated comparison highlighting important differences between the contracts.
+The result is an AI-generated comparison highlighting important differences between contracts.
 
 **Current implementation detail:** The comparison logic uses the first two retrieved contract records.
 
@@ -305,41 +306,41 @@ The application follows a document ingestion, vector retrieval, and AI generatio
 
 ```text
                          USER / CLIENT
-                               |
-                               v
+                              |
+                              v
                         FASTAPI BACKEND
-                               |
-                +--------------+--------------+
-                |              |              |
-                v              v              v
-            PDF UPLOAD     QUERY API     COMPARE API
-                |              |              |
-                v              v              v
-          TEXT EXTRACTION  QUERY TEXT    CONTRACT DATA
-                |              |              |
-                v              v              |
-           TEXT CHUNKING  QUERY EMBEDDING     |
-                |              |              |
-                v              v              |
-          EMBEDDING      VECTOR SEARCH        |
-          GENERATION          |               |
-                |              v              |
-                |         TOP 3 CHUNKS         |
-                |              |              |
-                +--------------+--------------+
-                               |
-                               v
-                           POSTGRESQL
-                               |
-                            pgvector
-                               |
-                               v
-                         RETRIEVED DATA
-                               |
-                               v
-                            GROQ LLM
-                               |
-                               v
+                              |
+              +---------------+---------------+
+              |               |               |
+              v               v               v
+          PDF UPLOAD       QUERY API      COMPARE API
+              |               |               |
+              v               v               v
+        TEXT EXTRACTION   QUERY TEXT      CONTRACT DATA
+              |               |               |
+              v               v               |
+         TEXT CHUNKING   QUERY EMBEDDING      |
+              |               |               |
+              v               v               |
+        EMBEDDING       VECTOR SEARCH         |
+        GENERATION           |                |
+              |               v               |
+              |          TOP 3 CHUNKS         |
+              |               |               |
+              +---------------+---------------+
+                              |
+                              v
+                         POSTGRESQL
+                              |
+                           pgvector
+                              |
+                              v
+                        RETRIEVED DATA
+                              |
+                              v
+                           GROQ LLM
+                              |
+                              v
                        AI-GENERATED OUTPUT
 ```
 
@@ -382,7 +383,7 @@ The application uses:
 
 The model converts text into a 384-dimensional vector representation.
 
-Example:
+**Example:**
 
 ```python
 from sentence_transformers import SentenceTransformer
@@ -456,41 +457,41 @@ The model generates a response using the supplied context.
 
 ```text
                    PDF CONTRACT
-                         |
-                         v
-                   PDF EXTRACTION
-                         |
-                         v
-                    TEXT CHUNKING
-                         |
-                         v
-                EMBEDDING GENERATION
-                         |
-                         v
-                    VECTOR STORAGE
-                         |
-                         |
+                        |
+                        v
+                  PDF EXTRACTION
+                        |
+                        v
+                   TEXT CHUNKING
+                        |
+                        v
+               EMBEDDING GENERATION
+                        |
+                        v
+                   VECTOR STORAGE
+                        |
+                        |
                     USER QUESTION
-                         |
-                         v
+                        |
+                        v
                    QUERY EMBEDDING
-                         |
-                         v
+                        |
+                        v
                   SEMANTIC RETRIEVAL
-                         |
-                         v
+                        |
+                        v
                 TOP 3 RELEVANT CHUNKS
-                         |
-                         v
+                        |
+                        v
                  CONTEXT PREPARATION
-                         |
-                         v
-                      GROQ
-                         |
-                         v
+                        |
+                        v
+                     GROQ LLM
+                        |
+                        v
                  AI-GENERATED ANSWER
-                         |
-                         v
+                        |
+                        v
                      CITATIONS
 ```
 
@@ -536,14 +537,14 @@ Stores individual text sections extracted from uploaded contracts.
 ### Database Relationship
 
 ```text
-                 CONTRACTS
-                     |
-                     | 1
-                     |
-                     | N
-                     |
-                     v
-               CONTRACT_CHUNKS
+                  CONTRACTS
+                      |
+                      | 1
+                      |
+                      | N
+                      |
+                      v
+                CONTRACT_CHUNKS
 ```
 
 A single contract can contain multiple document chunks.
@@ -556,7 +557,7 @@ The foreign key uses `ON DELETE CASCADE`, meaning dependent chunks are deleted w
 
 ## 📂 Project Structure
 
-The following structure represents the modules described in the implementation. Adjust filenames if your repository uses a different structure.
+The following structure represents the documented modules in the implementation. Adjust filenames if your repository uses a different structure.
 
 ```text
 contract-audit-system/
@@ -741,8 +742,8 @@ After starting the application, open:
 
 | Documentation | URL |
 |---|---|
-| Swagger UI | `http://127.0.0.1:8000/docs` |
-| ReDoc | `http://127.0.0.1:8000/redoc` |
+| Swagger UI | http://127.0.0.1:8000/docs |
+| ReDoc | http://127.0.0.1:8000/redoc |
 
 Swagger UI allows you to:
 
@@ -758,6 +759,8 @@ Swagger UI allows you to:
 ## 📡 API Endpoints
 
 The backend provides endpoints for contract management, PDF uploading, semantic search, and contract comparison.
+
+### Available Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -926,7 +929,7 @@ If one or more of these phrases are detected, the fallback assigns a lower safet
 
 Otherwise, it assigns a default score.
 
-**Important:** These scores are preliminary outputs from the application's current logic. They should not be treated as verified legal risk ratings or professional legal advice.
+> **Important:** These scores are preliminary outputs from the application's current logic. They should not be treated as verified legal risk ratings or professional legal advice. Contract analysis should be reviewed by a qualified legal professional.
 
 ---
 
