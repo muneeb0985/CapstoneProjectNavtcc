@@ -1,8 +1,8 @@
 # ⚖️ AI-Powered Contract Audit & Legal Risk Analysis System
 
-### Intelligent Contract Analysis | Retrieval-Augmented Generation | Semantic Search | AI-Powered Risk Assessment
+### Intelligent Contract Analysis · Retrieval-Augmented Generation · Semantic Search · AI-Powered Risk Assessment
 
-An AI-powered contract analysis system designed to help users understand, search, evaluate, and compare legal and business contracts using **Natural Language Processing (NLP), Retrieval-Augmented Generation (RAG), Vector Embeddings, and Large Language Models (LLMs).**
+An AI-powered contract analysis system designed to help users **search, understand, evaluate, and compare legal and business contracts** using Natural Language Processing (NLP), Retrieval-Augmented Generation (RAG), Vector Embeddings, and Large Language Models (LLMs).
 
 The system allows users to upload PDF contracts, extract their contents, identify potentially risky clauses, ask questions using natural language, and compare contractual information through AI-generated analysis.
 
@@ -19,7 +19,7 @@ Built with **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, LangC
 </p>
 
 <p align="center">
-  <strong>Contract Intelligence • Semantic Retrieval • Legal Risk Analysis • Generative AI</strong>
+  <strong>Contract Intelligence · Semantic Retrieval · Legal Risk Analysis · Generative AI</strong>
 </p>
 
 ---
@@ -55,7 +55,9 @@ Reviewing these documents manually can be time-consuming, especially when organi
 
 The **AI-Powered Contract Audit & Legal Risk Analysis System** addresses these challenges through intelligent document processing, semantic search, and Retrieval-Augmented Generation (RAG).
 
-Users can upload PDF contracts and interact with their contents through natural-language questions.
+Users can upload PDF contracts and interact with their contents through natural-language questions. The system retrieves relevant contract sections and uses an LLM to generate contextual responses.
+
+It also provides preliminary safety scoring and AI-assisted contract comparison.
 
 ### How It Works
 
@@ -118,7 +120,7 @@ This project provides an AI-assisted contract analysis workflow that:
 5. Retrieves relevant contract sections based on user questions.
 6. Uses an LLM to generate contextual answers.
 7. Produces preliminary safety scores and risk explanations.
-8. Compares two contracts and highlights important differences.
+8. Compares contracts and highlights important differences.
 
 The main goal is to make contractual information easier to access, understand, search, and analyze.
 
@@ -456,43 +458,43 @@ The model generates a response using the supplied context.
 ### RAG Workflow
 
 ```text
-                   PDF CONTRACT
-                        |
-                        v
-                  PDF EXTRACTION
-                        |
-                        v
-                   TEXT CHUNKING
-                        |
-                        v
-               EMBEDDING GENERATION
-                        |
-                        v
-                   VECTOR STORAGE
-                        |
-                        |
-                    USER QUESTION
-                        |
-                        v
-                   QUERY EMBEDDING
-                        |
-                        v
-                  SEMANTIC RETRIEVAL
-                        |
-                        v
-                TOP 3 RELEVANT CHUNKS
-                        |
-                        v
-                 CONTEXT PREPARATION
-                        |
-                        v
-                     GROQ LLM
-                        |
-                        v
-                 AI-GENERATED ANSWER
-                        |
-                        v
-                     CITATIONS
+                      PDF CONTRACT
+                           |
+                           v
+                     PDF EXTRACTION
+                           |
+                           v
+                      TEXT CHUNKING
+                           |
+                           v
+                 EMBEDDING GENERATION
+                           |
+                           v
+                     VECTOR STORAGE
+                           |
+                           |
+                      USER QUESTION
+                           |
+                           v
+                     QUERY EMBEDDING
+                           |
+                           v
+                    SEMANTIC RETRIEVAL
+                           |
+                           v
+                  TOP 3 RELEVANT CHUNKS
+                           |
+                           v
+                   CONTEXT PREPARATION
+                           |
+                           v
+                        GROQ LLM
+                           |
+                           v
+                   AI-GENERATED ANSWER
+                           |
+                           v
+                       CITATIONS
 ```
 
 ---
@@ -700,7 +702,7 @@ GROQ_API_KEY=your_groq_api_key
 
 Replace the example values with your actual PostgreSQL credentials and Groq API key.
 
-**Important:**
+**Important security considerations:**
 
 - Never commit your `.env` file to GitHub.
 - Do not expose API keys or database credentials in a public repository.
@@ -993,7 +995,7 @@ Through this project, I gained practical experience in:
 ---
 
 <p align="center">
-  <strong>AI • RAG • NLP • Semantic Search • Contract Intelligence</strong>
+  <strong>AI · RAG · NLP · Semantic Search · Contract Intelligence</strong>
 </p>
 
 <p align="center">
