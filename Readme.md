@@ -1,21 +1,17 @@
+
+
 # ⚖️ AI-Powered Contract Audit & Legal Risk Analysis System
 
 ### Intelligent Contract Analysis · Retrieval-Augmented Generation · Semantic Search · AI-Powered Risk Assessment
 
-An AI-powered contract analysis system designed to help users **search, understand, evaluate, and compare legal and business contracts** using Natural Language Processing (NLP), Retrieval-Augmented Generation (RAG), Vector Embeddings, and Large Language Models (LLMs).
-
-The system allows users to upload PDF contracts, extract their contents, identify potentially risky clauses, ask questions using natural language, and compare contractual information through AI-generated analysis.
-
-Built with **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, LangChain, and Groq**, this project combines document processing, semantic retrieval, and generative AI into a unified backend application.
-
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
-  <img src="https://img.shields.io/badge/pgvector-Vector_Search-336791?style=for-the-badge" alt="pgvector"/>
-  <img src="https://img.shields.io/badge/Sentence_Transformers-Embeddings-7952B3?style=for-the-badge" alt="Sentence Transformers"/>
-  <img src="https://img.shields.io/badge/Groq-LLM_Integration-F55036?style=for-the-badge" alt="Groq"/>
-  <img src="https://img.shields.io/badge/LangChain-Integration-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain"/>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/pgvector-Vector_Search-336791?style=for-the-badge" alt="pgvector">
+  <img src="https://img.shields.io/badge/Sentence_Transformers-Embeddings-7952B3?style=for-the-badge" alt="Sentence Transformers">
+  <img src="https://img.shields.io/badge/Groq-LLM_Integration-F55036?style=for-the-badge" alt="Groq">
+  <img src="https://img.shields.io/badge/LangChain-Integration-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain">
 </p>
 
 <p align="center">
@@ -24,7 +20,7 @@ Built with **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, LangC
 
 ---
 
-## 📌 Table of Contents
+## 📑 Table of Contents
 
 - [Overview](#-overview)
 - [Problem Statement](#-problem-statement)
@@ -49,30 +45,28 @@ Built with **Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, LangC
 
 ## 📖 Overview
 
-Legal and business contracts often contain lengthy clauses, financial obligations, liability conditions, penalties, and termination requirements.
+The **AI-Powered Contract Audit & Legal Risk Analysis System** is an intelligent document analysis application designed to help users understand, search, evaluate, and compare legal and business contracts.
 
-Reviewing these documents manually can be time-consuming, especially when organizations need to analyze multiple agreements or locate specific contractual information.
+Business contracts often contain lengthy clauses, financial obligations, liability conditions, penalties, termination requirements, and other important contractual information. Manually reviewing these documents can be time-consuming, particularly when organizations manage multiple agreements.
 
-The **AI-Powered Contract Audit & Legal Risk Analysis System** addresses these challenges through intelligent document processing, semantic search, and Retrieval-Augmented Generation (RAG).
+This project addresses these challenges through **Natural Language Processing (NLP), Retrieval-Augmented Generation (RAG), Vector Embeddings, Semantic Search, and Large Language Models (LLMs).**
 
-Users can upload PDF contracts and interact with their contents through natural-language questions. The system retrieves relevant contract sections and uses an LLM to generate contextual responses.
+Users can upload PDF contracts, ask questions in natural language, retrieve relevant contractual information, identify potentially risky clauses, and generate AI-assisted comparisons between agreements.
 
-It also provides preliminary safety scoring and AI-assisted contract comparison.
+### How the System Works
 
-### How It Works
-
-1. A user uploads a PDF contract.
-2. FastAPI receives the document.
-3. The system extracts text from individual PDF pages using `pypdf`.
-4. Extracted content is divided into smaller text chunks.
+1. Users upload a PDF contract with its associated information.
+2. FastAPI receives and processes the document.
+3. `pypdf` extracts text from individual PDF pages.
+4. Extracted text is divided into smaller chunks.
 5. Sentence Transformers generates numerical embeddings.
-6. Contract information, chunks, and embeddings are stored in PostgreSQL using pgvector.
-7. When a user asks a question, the system converts it into an embedding.
-8. Semantic search retrieves the three most relevant contract sections.
+6. PostgreSQL stores contract information, chunks, and embeddings.
+7. pgvector performs semantic similarity searches.
+8. The system retrieves the three most relevant contract sections.
 9. Retrieved information is provided to a Groq-hosted LLM.
-10. The LLM generates a contextual answer using the retrieved contract information.
+10. The LLM generates a contextual response using the retrieved contract information.
 
-The system also supports AI-assisted contract comparison to highlight differences in financial obligations, liability, and other contractual conditions.
+The application also supports preliminary contract safety scoring and AI-assisted contract comparison.
 
 ### Project Highlights
 
@@ -111,7 +105,9 @@ Manually reviewing these documents creates several challenges:
 
 ### Proposed Solution
 
-This project provides an AI-assisted contract analysis workflow that:
+This project introduces an AI-assisted contract analysis workflow that combines document processing, semantic retrieval, and generative AI.
+
+The system:
 
 1. Accepts PDF contract uploads.
 2. Extracts text from individual document pages.
@@ -122,7 +118,7 @@ This project provides an AI-assisted contract analysis workflow that:
 7. Produces preliminary safety scores and risk explanations.
 8. Compares contracts and highlights important differences.
 
-The main goal is to make contractual information easier to access, understand, search, and analyze.
+The primary objective is to make contractual information easier to access, understand, search, and analyze.
 
 ---
 
@@ -139,6 +135,7 @@ The main objectives of this project are:
 - Organize contract information using a relational database.
 - Support tenant-based contract data retrieval.
 - Maintain page-level information for retrieved document sections.
+- Integrate document processing and LLM capabilities into a backend application.
 
 ---
 
@@ -156,13 +153,13 @@ The upload process supports:
 - PDF document.
 - Tenant identifier.
 
-After receiving a document, the application extracts its content, generates embeddings, performs preliminary AI analysis when available, and stores the processed information in PostgreSQL.
+After receiving a document, the application extracts its contents, generates embeddings, performs preliminary AI analysis when available, and stores the processed information in PostgreSQL.
 
 ### 2. PDF Text Extraction
 
 The system processes PDF documents page by page using `pypdf`.
 
-Extracted text is associated with its original page number. This helps preserve document references for subsequent retrieval and citation.
+Extracted text is associated with its original page number, helping preserve document references during subsequent retrieval and analysis.
 
 **Technology:** `pypdf`
 
@@ -195,9 +192,9 @@ The application uses the pretrained Sentence Transformer model:
 
 **Model:** `all-MiniLM-L6-v2`
 
-This model converts document chunks and user queries into **384-dimensional numerical vectors**.
+This model converts document chunks and user queries into 384-dimensional numerical vectors.
 
-These embeddings represent semantic information and allow the application to retrieve relevant content based on meaning rather than relying only on exact keyword matching.
+These embeddings represent semantic information, allowing the application to retrieve relevant content based on meaning rather than relying exclusively on exact keyword matching.
 
 ### 5. Semantic Contract Search
 
@@ -249,7 +246,7 @@ The Groq LLM is instructed to compare selected contracts across several areas:
 
 The result is an AI-generated comparison highlighting important differences between contracts.
 
-**Current implementation detail:** The comparison logic uses the first two retrieved contract records.
+**Implementation detail:** The current comparison logic uses the first two retrieved contract records.
 
 ### 9. Tenant-Based Data Retrieval
 
@@ -284,7 +281,7 @@ Tenant information is used by contract listing, upload, and semantic query opera
 | LangChain Groq | Integration with Groq models |
 | pypdf | PDF text extraction |
 
-### Core Concepts
+### Core Technical Concepts
 
 - Natural Language Processing (NLP)
 - Retrieval-Augmented Generation (RAG)
@@ -304,45 +301,47 @@ Tenant information is used by contract listing, upload, and semantic query opera
 
 The application follows a document ingestion, vector retrieval, and AI generation architecture.
 
+The backend handles document uploads, text extraction, chunking, embedding generation, database storage, semantic retrieval, and LLM-based analysis.
+
 ### High-Level Architecture
 
 ```text
-                         USER / CLIENT
-                              |
-                              v
-                        FASTAPI BACKEND
-                              |
-              +---------------+---------------+
-              |               |               |
-              v               v               v
-          PDF UPLOAD       QUERY API      COMPARE API
-              |               |               |
-              v               v               v
-        TEXT EXTRACTION   QUERY TEXT      CONTRACT DATA
-              |               |               |
-              v               v               |
-         TEXT CHUNKING   QUERY EMBEDDING      |
-              |               |               |
-              v               v               |
-        EMBEDDING       VECTOR SEARCH         |
-        GENERATION           |                |
-              |               v               |
-              |          TOP 3 CHUNKS         |
-              |               |               |
-              +---------------+---------------+
-                              |
-                              v
+                       USER / CLIENT
+                            |
+                            v
+                       FASTAPI BACKEND
+                            |
+              +-------------+-------------+
+              |             |             |
+              v             v             v
+          PDF UPLOAD     QUERY API    COMPARE API
+              |             |             |
+              v             v             v
+        TEXT EXTRACTION QUERY TEXT    CONTRACT DATA
+              |             |             |
+              v             v             |
+         TEXT CHUNKING QUERY EMBEDDING     |
+              |             |             |
+              v             v             |
+        EMBEDDING       VECTOR SEARCH      |
+        GENERATION           |             |
+              |              v             |
+              |         TOP 3 CHUNKS       |
+              |              |             |
+              +--------------+-------------+
+                             |
+                             v
                          POSTGRESQL
-                              |
+                             |
                            pgvector
-                              |
-                              v
+                             |
+                             v
                         RETRIEVED DATA
-                              |
-                              v
+                             |
+                             v
                            GROQ LLM
-                              |
-                              v
+                             |
+                             v
                        AI-GENERATED OUTPUT
 ```
 
@@ -455,46 +454,46 @@ Its instructions include:
 
 The model generates a response using the supplied context.
 
-### RAG Workflow
+### Complete RAG Workflow
 
 ```text
-                      PDF CONTRACT
-                           |
-                           v
-                     PDF EXTRACTION
-                           |
-                           v
-                      TEXT CHUNKING
-                           |
-                           v
-                 EMBEDDING GENERATION
-                           |
-                           v
-                     VECTOR STORAGE
-                           |
-                           |
-                      USER QUESTION
-                           |
-                           v
-                     QUERY EMBEDDING
-                           |
-                           v
-                    SEMANTIC RETRIEVAL
-                           |
-                           v
-                  TOP 3 RELEVANT CHUNKS
-                           |
-                           v
-                   CONTEXT PREPARATION
-                           |
-                           v
-                        GROQ LLM
-                           |
-                           v
-                   AI-GENERATED ANSWER
-                           |
-                           v
-                       CITATIONS
+                    PDF CONTRACT
+                         |
+                         v
+                    PDF EXTRACTION
+                         |
+                         v
+                     TEXT CHUNKING
+                         |
+                         v
+                EMBEDDING GENERATION
+                         |
+                         v
+                    VECTOR STORAGE
+                         |
+                         |
+                     USER QUESTION
+                         |
+                         v
+                    QUERY EMBEDDING
+                         |
+                         v
+                   SEMANTIC RETRIEVAL
+                         |
+                         v
+                 TOP 3 RELEVANT CHUNKS
+                         |
+                         v
+                  CONTEXT PREPARATION
+                         |
+                         v
+                       GROQ LLM
+                         |
+                         v
+                  AI-GENERATED ANSWER
+                         |
+                         v
+                      CITATIONS
 ```
 
 ---
@@ -539,14 +538,14 @@ Stores individual text sections extracted from uploaded contracts.
 ### Database Relationship
 
 ```text
-                  CONTRACTS
-                      |
-                      | 1
-                      |
-                      | N
-                      |
-                      v
-                CONTRACT_CHUNKS
+                    CONTRACTS
+                        |
+                        | 1
+                        |
+                        | N
+                        |
+                        v
+                  CONTRACT_CHUNKS
 ```
 
 A single contract can contain multiple document chunks.
@@ -651,20 +650,7 @@ Install the required Python packages:
 pip install fastapi uvicorn asyncpg pypdf sentence-transformers langchain-groq python-dotenv python-multipart
 ```
 
-Alternatively, create a `requirements.txt` file:
-
-```text
-fastapi
-uvicorn
-asyncpg
-pypdf
-sentence-transformers
-langchain-groq
-python-dotenv
-python-multipart
-```
-
-Install dependencies using:
+Alternatively, install dependencies from `requirements.txt`:
 
 ```bash
 pip install -r requirements.txt
@@ -979,18 +965,38 @@ The project can be extended with additional functionality to improve its capabil
 
 Through this project, I gained practical experience in:
 
+### Artificial Intelligence and NLP
+
+- Understanding Retrieval-Augmented Generation (RAG).
+- Working with pretrained Sentence Transformer models.
+- Generating and using vector embeddings.
+- Implementing semantic search.
+- Integrating LLMs through LangChain and Groq.
+- Applying prompt engineering to contract analysis.
+
+### Backend Development
+
 - Developing REST APIs using FastAPI.
 - Processing PDF documents using Python.
-- Implementing document chunking strategies.
-- Generating text embeddings with Sentence Transformers.
-- Understanding Retrieval-Augmented Generation (RAG).
-- Implementing semantic search with PostgreSQL and pgvector.
-- Integrating LLMs using LangChain and Groq.
-- Working with asynchronous database operations using asyncpg.
+- Managing asynchronous database operations.
+- Designing API request and response structures.
+- Implementing document ingestion and retrieval workflows.
+
+### Database and Vector Search
+
+- Working with PostgreSQL.
+- Integrating the pgvector extension.
+- Storing and retrieving vector embeddings.
+- Performing cosine similarity searches.
 - Designing relational database structures for document processing.
-- Applying prompt engineering to contract analysis.
-- Building contextual question-answering workflows.
+
+### Software Engineering
+
+- Organizing application modules.
+- Integrating document processing, databases, and AI services.
+- Designing contextual question-answering workflows.
 - Understanding tenant-based data retrieval.
+- Managing configuration and application dependencies.
 
 ---
 
@@ -1005,3 +1011,4 @@ Through this project, I gained practical experience in:
 <p align="center">
   ⭐ If you find this project interesting, consider giving the repository a star!
 </p>
+
