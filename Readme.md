@@ -1,6 +1,6 @@
 # ⚖️ AI-Powered Contract Audit & Legal Risk Analysis System
 
-### Intelligent Contract Analysis · Retrieval-Augmented Generation · Semantic Search · AI-Powered Risk Assessment
+### Intelligent Contract Analysis | Retrieval-Augmented Generation | Semantic Search | AI-Powered Risk Assessment
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <strong>Contract Intelligence · Semantic Retrieval · Legal Risk Analysis · Generative AI</strong>
+  <strong>Transforming Complex Contracts into Searchable and Understandable Information Using AI.</strong>
 </p>
 
 ---
@@ -22,6 +22,7 @@
 
 - [Overview](#-overview)
 - [Problem Statement](#-problem-statement)
+- [Proposed Solution](#-proposed-solution)
 - [Project Objectives](#-project-objectives)
 - [Key Features](#-key-features)
 - [Technology Stack](#️-technology-stack)
@@ -36,14 +37,14 @@
 - [API Endpoints](#-api-endpoints)
 - [Contract Risk Assessment](#-contract-risk-assessment)
 - [Security and Reliability](#-security-and-reliability)
-- [Future Improvements](#-future-improvements)
+- [Future Enhancements](#-future-enhancements)
 - [Learning Outcomes](#-learning-outcomes)
 
 ---
 
 ## 📖 Overview
 
-The **AI-Powered Contract Audit & Legal Risk Analysis System** is an intelligent document analysis application designed to help users search, understand, evaluate, and compare legal and business contracts.
+The **AI-Powered Contract Audit & Legal Risk Analysis System** is an AI-powered document analysis application designed to help users search, understand, evaluate, and compare legal and business contracts.
 
 Business contracts often contain lengthy clauses, financial obligations, liability conditions, penalties, termination requirements, and other important information. Manually reviewing these documents can be time-consuming, especially when an organization manages multiple agreements.
 
@@ -108,6 +109,8 @@ Manually reviewing these documents creates several challenges:
 - Locating important financial and contractual conditions.
 - Spending significant time reviewing repetitive documents.
 
+Traditional keyword-based searching may also fail to identify relevant information when users express their questions differently from the wording used in a contract.
+
 ### Proposed Solution
 
 This project introduces an AI-assisted contract analysis workflow that combines document processing, semantic retrieval, and generative AI.
@@ -150,7 +153,7 @@ The main objectives of this project are:
 
 Users can upload PDF contracts along with their associated information.
 
-The upload process supports:
+**Supported Information:**
 
 - Contract title.
 - Vendor name.
@@ -217,7 +220,7 @@ When a user submits a question:
 
 Users can ask natural-language questions about uploaded contracts.
 
-**Example questions:**
+**Example Questions:**
 
 - What are the termination conditions?
 - What are the financial obligations?
@@ -251,7 +254,7 @@ The Groq LLM is instructed to compare selected contracts across several areas:
 
 The result is an AI-generated comparison highlighting important differences between contracts.
 
-**Implementation detail:** The current comparison logic uses the first two retrieved contract records.
+**Implementation Detail:** The current comparison logic uses the first two retrieved contract records.
 
 ### 9. Tenant-Based Data Retrieval
 
@@ -259,7 +262,7 @@ The application includes tenant identifiers in its contract storage and retrieva
 
 Tenant information is used by contract listing, upload, and semantic query operations to identify the relevant tenant's data.
 
-Tenant identifiers are part of the current data-handling design; complete tenant isolation should be enforced through authentication, authorization, and ownership checks before production use.
+Tenant identifiers are part of the current data-handling design. Complete tenant isolation should be enforced through authentication, authorization, and ownership checks before production use.
 
 ---
 
@@ -313,43 +316,43 @@ The backend handles document uploads, text extraction, chunking, embedding gener
 ### High-Level Architecture
 
 ```text
-                         USER / CLIENT
-                              |
-                              v
-                        FASTAPI BACKEND
-                              |
-             +----------------+----------------+
-             |                |                |
-             v                v                v
-         PDF UPLOAD        QUERY API       COMPARE API
-             |                |                |
-             v                v                v
-       TEXT EXTRACTION    QUERY TEXT      CONTRACT DATA
-             |                |                |
-             v                v                |
-        TEXT CHUNKING    QUERY EMBEDDING       |
-             |                |                |
-             v                v                |
-       EMBEDDING         VECTOR SEARCH         |
-       GENERATION             |                |
-             |                v                |
-             |           TOP 3 CHUNKS          |
-             |                |                |
-             +----------------+----------------+
-                              |
-                              v
-                          POSTGRESQL
-                              |
-                            pgvector
-                              |
-                              v
-                         RETRIEVED DATA
-                              |
-                              v
-                           GROQ LLM
-                              |
-                              v
-                       AI-GENERATED OUTPUT
+                       USER / CLIENT
+                            |
+                            v
+                      FASTAPI BACKEND
+                            |
+             +--------------+--------------+
+             |              |              |
+             v              v              v
+         PDF UPLOAD      QUERY API     COMPARE API
+             |              |              |
+             v              v              v
+       TEXT EXTRACTION   QUERY TEXT    CONTRACT DATA
+             |              |              |
+             v              v              |
+        TEXT CHUNKING   QUERY EMBEDDING     |
+             |              |              |
+             v              v              |
+        EMBEDDING       VECTOR SEARCH      |
+        GENERATION           |              |
+             |               v              |
+             |          TOP 3 CHUNKS        |
+             |               |              |
+             +---------------+--------------+
+                            |
+                            v
+                        POSTGRESQL
+                            |
+                         pgvector
+                            |
+                            v
+                       RETRIEVED DATA
+                            |
+                            v
+                         GROQ LLM
+                            |
+                            v
+                     AI-GENERATED OUTPUT
 ```
 
 ### Architecture Components
@@ -468,43 +471,43 @@ The quality of the answer depends on the relevance of retrieved chunks and the i
 ### Complete RAG Workflow
 
 ```text
-                      PDF CONTRACT
-                           |
-                           v
-                      PDF EXTRACTION
-                           |
-                           v
-                       TEXT CHUNKING
-                           |
-                           v
-                  EMBEDDING GENERATION
-                           |
-                           v
-                      VECTOR STORAGE
-                           |
-                           |
-                       USER QUESTION
-                           |
-                           v
-                      QUERY EMBEDDING
-                           |
-                           v
-                     SEMANTIC RETRIEVAL
-                           |
-                           v
-                  TOP 3 RELEVANT CHUNKS
-                           |
-                           v
-                    CONTEXT PREPARATION
-                           |
-                           v
-                         GROQ LLM
-                           |
-                           v
-                    AI-GENERATED ANSWER
-                           |
-                           v
-                         CITATIONS
+                   PDF CONTRACT
+                        |
+                        v
+                   PDF EXTRACTION
+                        |
+                        v
+                    TEXT CHUNKING
+                        |
+                        v
+                EMBEDDING GENERATION
+                        |
+                        v
+                    VECTOR STORAGE
+                        |
+                        |
+                    USER QUESTION
+                        |
+                        v
+                   QUERY EMBEDDING
+                        |
+                        v
+                  SEMANTIC RETRIEVAL
+                        |
+                        v
+               TOP 3 RELEVANT CHUNKS
+                        |
+                        v
+                 CONTEXT PREPARATION
+                        |
+                        v
+                      GROQ LLM
+                        |
+                        v
+                 AI-GENERATED ANSWER
+                        |
+                        v
+                      CITATIONS
 ```
 
 ---
@@ -549,14 +552,14 @@ Stores individual text sections extracted from uploaded contracts.
 ### Database Relationship
 
 ```text
-                      CONTRACTS
-                          |
-                          | 1
-                          |
-                          | N
-                          |
-                          v
-                    CONTRACT_CHUNKS
+                    CONTRACTS
+                        |
+                        | 1
+                        |
+                        | N
+                        |
+                        v
+                  CONTRACT_CHUNKS
 ```
 
 A single contract can contain multiple document chunks.
@@ -701,7 +704,7 @@ GROQ_API_KEY=your_groq_api_key
 
 Replace the example values with your actual PostgreSQL credentials and Groq API key.
 
-**Important security considerations:**
+**Important Security Considerations:**
 
 - Never commit your `.env` file to GitHub.
 - Do not expose API keys or database credentials in a public repository.
@@ -965,20 +968,25 @@ Recommended improvements include:
 
 ---
 
-## 🔮 Future Improvements
+## 🔮 Future Enhancements
 
 The project can be extended with additional functionality to improve its capabilities and reliability.
 
-- [ ] **User Authentication:** Implement secure login and role-based access control.
-- [ ] **Frontend Integration:** Develop a React or Next.js interface for contract management.
+### AI and NLP Improvements
+
 - [ ] **Advanced Risk Detection:** Identify liability, indemnity, termination, and penalty clauses more accurately.
 - [ ] **Contract Summarization:** Generate structured summaries of lengthy agreements.
 - [ ] **Improved Semantic Retrieval:** Experiment with different chunking strategies and retrieval configurations.
 - [ ] **Better Citations:** Provide more precise references to contract sections and original PDF pages.
+- [ ] **Evaluation Pipeline:** Measure retrieval relevance and answer quality.
+
+### Application Improvements
+
+- [ ] **User Authentication:** Implement secure login and role-based access control.
+- [ ] **Frontend Integration:** Develop a React or Next.js interface for contract management.
 - [ ] **Advanced Comparison:** Support clause-level comparison across multiple contracts.
 - [ ] **Expiration Notifications:** Add reminders for upcoming contract expiration dates.
 - [ ] **OCR Support:** Process scanned PDF documents.
-- [ ] **Evaluation Pipeline:** Measure retrieval relevance and answer quality.
 - [ ] **Audit History:** Maintain records of contract uploads and analysis activities.
 - [ ] **Production Deployment:** Deploy the backend and database with appropriate security and monitoring.
 
